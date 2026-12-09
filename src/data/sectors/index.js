@@ -1,5 +1,5 @@
 /**
- * OhmDrive — Sectors Data Registry (Official Rubric: 3 Units · 6 Levels · 24 Exercises)
+ * OhmDrive — Registro de sectores y unidades (3 Unidades · 6 Niveles · 24 Ejercicios)
  * Exporta las 3 unidades de Modo Historia para carga modular en StoryMapPage y LessonRunnerPage.
  *
  * Unidad 1: Distrito Ohm (Nivel 1: V, I, R · Nivel 2: Ley de Ohm y Potencia)

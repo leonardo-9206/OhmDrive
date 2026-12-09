@@ -5,7 +5,7 @@ import katex from 'katex'
 const MIN_DISPLAY_SCALE = 0.6
 
 /**
- * Fórmula en bloque que se encoge sola para caber en el ancho disponible (US-18).
+ * Fórmula en bloque que se encoge sola para caber en el ancho disponible.
  * En celulares de 360px varias fórmulas ($$...$$) medían más que su tarjeta y había que
  * deslizarlas de lado. KaTeX mide todo en `em`, así que basta con bajar el font-size
  * del contenedor interno. Si aun al 60 % no cabe, se conserva el overflow-x-auto.

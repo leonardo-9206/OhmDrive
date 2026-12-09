@@ -56,7 +56,7 @@ function assertClose(description, actual, expected, tol = 1e-4) {
   assert(`${description} [esperado: ${expected}, obtenido: ${actual}]`, diff <= tol)
 }
 
-console.log('⚡ Iniciando pruebas de circuitSolver.js y Sectores 1-4...')
+console.log('Iniciando pruebas de circuitSolver.js y sectores...')
 
 // 1. Ley de Ohm
 console.log('\n--- 1. Ley de Ohm ---')
@@ -127,8 +127,8 @@ assertClose('Impedancia |Z|: R = 30Ω, X = 40Ω -> |Z| = 50Ω', calcImpedanceMag
 assertClose('Potencia Aparente: P = 400 kW, Q = 300 kVAR -> S = 500 kVA', calcApparentPower(400, 300), 500)
 assertClose('Factor de Potencia: P = 400, S = 500 -> FP = 0.80', calcPowerFactor(400, 500), 0.8)
 
-// 9. Validación Curricular Oficial de la Rúbrica (3 Unidades · 6 Niveles · 24 Retos)
-console.log('\n--- 9. Validación de Datos Curriculares Oficiales (3 Unidades · 6 Niveles · 24 Retos) ---')
+// 9. Validación de datos curriculares (3 Unidades · 6 Niveles · 24 Retos)
+console.log('\n--- 9. Validación de datos curriculares (3 Unidades · 6 Niveles · 24 Retos) ---')
 assert('Existen exactamente 3 Unidades en la lista', sectorsList.length === 3)
 
 sectorsList.forEach((sec, sIdx) => {
@@ -205,9 +205,9 @@ totalChallenges.forEach((ch) => {
   }
 })
 
-console.log(`\n========================================`)
+console.log(`\n----------------------------------------`)
 console.log(`Pruebas completadas: ${passed} pasadas, ${failed} falladas`)
-console.log(`========================================`)
+console.log(`----------------------------------------`)
 
 if (failed > 0) {
   process.exit(1)

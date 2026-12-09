@@ -7,7 +7,7 @@ import { BODY_LENGTH, COLORS } from './circuitTheme'
  * Con isSlot=true se dibuja la caja punteada tocable (`resistor_slot`).
  * Si el slot ya tiene un valor insertado (isFilled) se ve el zig-zag dentro de la caja.
  *
- * Estado térmico (US-13):
+ * Estado térmico:
  * - heat="warning"  → ámbar, resplandor pulsante y ondas de calor (P ≥ 80 % de P_max).
  * - heat="overheat" → rojo plasma parpadeando y humo (P > P_max).
  * intensity (0–1) sube el resplandor neón según la corriente que la atraviesa.

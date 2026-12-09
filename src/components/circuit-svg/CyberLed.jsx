@@ -14,7 +14,7 @@ export default function CyberLed({ isLit = false, isFaulted = false, intensity =
   const half = L / 2
   const color = isFaulted ? COLORS.short : isLit ? COLORS.watt : COLORS.trace
   const tri = `${-half + 8},-10 ${-half + 8},10 ${half - 10},0`
-  // brillo proporcional a la corriente (US-13): con poca corriente apenas se enciende
+  // brillo proporcional a la corriente: con poca corriente apenas se enciende
   const glow = Math.min(Math.max(intensity, 0), 1)
   const haloR = 10 + glow * 10
   const haloOpacity = 0.15 + glow * 0.55

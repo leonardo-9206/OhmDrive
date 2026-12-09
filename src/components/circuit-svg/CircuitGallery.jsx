@@ -75,7 +75,7 @@ function GalleryCard({ challenge }) {
         <Toggle active={fault?.type === 'short'} onClick={() => setFault((f) => (f?.type === 'short' ? null : { type: 'short' }))}>
           Corto
         </Toggle>
-        {/* sin componentId: el canvas elige solo qué componente se calienta (US-13) */}
+        {/* sin componentId: el canvas elige solo qué componente se calienta */}
         <Toggle active={fault?.type === 'warning'} onClick={() => setFault((f) => (f?.type === 'warning' ? null : { type: 'warning' }))}>
           Calor
         </Toggle>

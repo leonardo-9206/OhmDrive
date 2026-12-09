@@ -1,5 +1,5 @@
 /**
- * OhmDrive — colocación automática de etiquetas del motor SVG (US-08R).
+ * OhmDrive — colocación automática de etiquetas del motor SVG.
  *
  * Problema: en paralelos, mixtos, mallas y componentes en diagonal las etiquetas
  * fijas ("arriba" / "hacia el centro") se enciman entre sí y sobre los componentes.

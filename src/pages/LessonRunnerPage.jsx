@@ -90,7 +90,7 @@ function RichEngineeringText({ content, className = '' }) {
             </h2>
           )
         }
-        // US-18: viñetas Markdown ("* texto" / "- texto") se mostraban con el asterisco crudo
+        // Renderizar viñetas Markdown ("* texto" / "- texto") sin asterisco crudo
         const bullet = line.match(/^[*-]\s+(.*)$/)
         if (bullet) {
           return (
@@ -120,8 +120,8 @@ function resolveKiloState(machineState, challengeEmotion, currentFuses) {
 }
 
 /**
- * Pre-level view presenting the 3 rubric blocks:
- * 1) Brief explanation, 2) Required formulas, 3) Step-by-step solved example.
+ * Vista previa de nivel con 3 bloques:
+ * 1) Explicación breve, 2) Fórmulas necesarias, 3) Ejemplo resuelto paso a paso.
  */
 function TheoryIntroView({ lesson, sector, onStart }) {
   const [activeTab, setActiveTab] = useState('explanation')
@@ -469,7 +469,7 @@ export default function LessonRunnerPage() {
 
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex items-center justify-between gap-2 font-mono text-[10px] text-slate-400">
-            {/* US-18: en 360px el título completo se partía en 4 líneas; el título completo ya está en la tarjeta */}
+            {/* En pantallas de 360px se muestra solo el prefijo corto porque el título completo ya está en la tarjeta */}
             <span className="min-w-0 truncate" title={lesson.title}>
               <span className="md:hidden">{String(lesson.title).split(':')[0]}</span>
               <span className="hidden md:inline">{lesson.title}</span>

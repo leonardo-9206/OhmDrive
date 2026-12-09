@@ -2,8 +2,8 @@ import { COLORS } from './circuitTheme'
 import { renderSvgSubscripts } from './SvgLabelText'
 
 /**
- * Anotaciones didácticas para los niveles de Kirchhoff, nodos y mallas (US-08R).
- * Se declaran en `circuit_config_json.annotations` (ver DATA_DICTIONARY.md §4.3).
+ * Anotaciones didácticas para los niveles de Kirchhoff, nodos y mallas.
+ * Se declaran en `circuit_config_json.annotations`.
  */
 
 /** Flecha de corriente de rama dibujada sobre el cable (I₁, I₂, I_T…). */

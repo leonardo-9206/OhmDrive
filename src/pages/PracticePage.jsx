@@ -338,7 +338,7 @@ export default function PracticePage() {
     return challenge?.kilo_emotion || 'thinking'
   })()
 
-  // ==================== LOBBY VIEW ====================
+  // Vista de lobby
   if (phase === PHASES.LOBBY) {
     return (
       <section className="space-y-5">
@@ -439,7 +439,7 @@ export default function PracticePage() {
                   ].join(' ')}
                 >
                   <div className="min-w-0">
-                    {/* US-18: en 360px el truncate cortaba "Nivel 1: Voltaje, Corriente y Resi…" */}
+                    {/* Permitir salto de línea en pantallas de 360px para no truncar el título */}
                     <div className="font-display text-sm font-bold leading-snug text-white">
                       {topic.label}
                     </div>
@@ -472,7 +472,7 @@ export default function PracticePage() {
     )
   }
 
-  // ==================== SUMMARY VIEW ====================
+  // Vista de resumen
   if (phase === PHASES.SUMMARY) {
     const accuracy =
       questionsSolved > 0 ? Math.round((correctAnswers / questionsSolved) * 100) : 0
@@ -541,7 +541,7 @@ export default function PracticePage() {
     )
   }
 
-  // ==================== PLAYING VIEW ====================
+  // Vista de práctica activa
   const isEnergized =
     feedbackState === FEEDBACK.CORRECT
       ? true

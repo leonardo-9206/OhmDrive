@@ -1,7 +1,7 @@
 import { isWithinTolerance } from './circuitSolver.js'
 
 /**
- * Fallback SI unit multipliers table per 02_DATA_DICTIONARY.md Section 4.2.
+ * Tabla de multiplicadores SI por defecto para conversión de unidades eléctricas.
  */
 const SI_UNIT_GROUPS = {
   V: { V: 1, mV: 0.001, kV: 1000 },

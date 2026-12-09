@@ -61,12 +61,12 @@ const HALF_ACROSS = {
 const warnedTypes = new Set()
 
 /**
- * <CircuitCanvas /> — Motor SVG de circuitos de OhmDrive (US-04 + US-08R).
+ * <CircuitCanvas /> — Motor SVG de circuitos de OhmDrive.
  *
- * Lee un `circuit_config_json` (DATA_DICTIONARY.md §4) y dibuja nodos, cables,
- * fuentes, resistencias, slots, LEDs cyber y sensores con flujo de electrones animado.
+ * Lee un `circuit_config_json` y dibuja nodos, cables, fuentes, resistencias,
+ * slots, LEDs cyber y sensores con flujo de electrones animado.
  *
- * US-08R agrega (todo opcional y compatible con los JSON existentes):
+ * Campos opcionales soportados:
  * - `component.current_amps`: corriente propia de esa rama → velocidad del flujo por rama;
  *   negativa = la corriente va de `to` hacia `from`; 0 = rama sin corriente.
  * - `config.annotations`: flechas de corriente (I₁, I₂…), voltaje de nodo (V_A) y
@@ -111,7 +111,7 @@ export default function CircuitCanvas({
   const energized = isEnergized ?? Boolean(config?.is_energized_initially)
   const globalAmps = currentAmps ?? config?.current_speed_amps ?? 0
   const isShort = fault?.type === 'short'
-  // US-13: 'overheat' / 'warning' sin componentId → se elige solo el componente que se calienta
+  // Si llega 'overheat' o 'warning' sin componentId, se elige automáticamente el componente que se calienta
   const thermalTargetId = fault?.type === 'overheat' || fault?.type === 'warning' ? resolveThermalTarget(fault, components) : null
   const thermalFor = (id) => (id && id === thermalTargetId ? fault.type : null)
 
@@ -345,7 +345,7 @@ function buildLayout(nodes, components, annotations, slotValues, thermalTargetId
   const center = centroid(usedNodes)
   const itemById = Object.fromEntries(items.map((it) => [it.component.id, it]))
 
-  // ── Anotaciones ────────────────────────────────────────────────
+  // Anotaciones del diagrama
   const arrows = []
   const arrowLabels = []
   const voltageAnns = []
@@ -366,7 +366,7 @@ function buildLayout(nodes, components, annotations, slotValues, thermalTargetId
   }
   const voltageNodes = new Set(voltageAnns.map((v) => v.node.id))
 
-  // ── Obstáculos para el layout de etiquetas ─────────────────────
+  // Obstáculos para el layout de etiquetas
   const obstacles = []
   for (const it of items) {
     if (it.bodyLength) {

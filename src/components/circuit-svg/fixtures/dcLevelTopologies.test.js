@@ -1,5 +1,5 @@
 /**
- * Verificación física de los circuitos de referencia de US-08R.
+ * Verificación física de los circuitos de referencia de los 6 niveles.
  * Ejecutar: node src/components/circuit-svg/fixtures/dcLevelTopologies.test.js
  *
  * 1. LCK: en cada nodo, la suma de corrientes que entran = la suma de las que salen

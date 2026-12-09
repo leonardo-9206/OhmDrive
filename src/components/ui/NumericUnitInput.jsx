@@ -3,8 +3,8 @@ import { Hash } from 'lucide-react'
 const DEFAULT_UNITS = ['V', 'mV', 'A', 'mA', 'Ω', 'kΩ', 'W', 'mW']
 
 /**
- * Numeric response input with integrated electrical unit pill selector and ±3% tolerance note.
- * Fulfills Rubric Criteria 5 & 6 for `"numeric_input"` challenges.
+ * Entrada numérica con selector de unidad eléctrica y nota de tolerancia de ±3%
+ * para los ejercicios de tipo `"numeric_input"`.
  *
  * @param {Object} props
  * @param {string|number} props.value - Current numeric string/value

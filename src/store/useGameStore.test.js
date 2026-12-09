@@ -7,7 +7,7 @@ import {
   LESSON_TO_SECTOR
 } from './useGameStore.js'
 
-console.log('🧪 Ejecutando pruebas unitarias de useGameStore (Rodrigo - US-10R)...')
+console.log('Ejecutando pruebas unitarias de useGameStore...')
 
 // 1. Validar tiers de liga
 assert.equal(calculateLeagueTier(0), 'silicon')
@@ -15,7 +15,7 @@ assert.equal(calculateLeagueTier(500), 'copper')
 assert.equal(calculateLeagueTier(1500), 'gold')
 assert.equal(calculateLeagueTier(3000), 'superconductor')
 
-// 2. Validar estructura de 3 Unidades y libre navegación (Criterios 2, 9 y 10)
+// 2. Validar estructura de 3 Unidades y libre navegación
 assert.equal(Object.keys(initialSectorProgress).length, 3, 'Deben existir exactamente 3 Unidades')
 assert.equal(initialSectorProgress[1].isUnlocked, true, 'Unidad 1 debe estar desbloqueada')
 assert.equal(initialSectorProgress[2].isUnlocked, true, 'Unidad 2 debe estar desbloqueada')
@@ -102,4 +102,4 @@ assert.equal(stateReset.user.totalWattsXp, 0)
 assert.equal(stateReset.getLevelStatus(1), 'pending')
 assert.equal(stateReset.getOverallProgress().completedLevels, 0)
 
-console.log('✅ ¡Todas las pruebas de useGameStore pasaron exitosamente (100% aprobado)!')
+console.log('Todas las pruebas de useGameStore pasaron correctamente.')

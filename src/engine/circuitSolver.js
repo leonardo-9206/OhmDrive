@@ -1,19 +1,12 @@
 /**
- * ============================================================================
- * ⚡ OhmDrive — Circuit Solver & Electrical Math Engine (SSOT)
- * ============================================================================
+ * OhmDrive — Circuit Solver & Electrical Math Engine
  * Módulo matemático puro para cálculos eléctricos en tiempo real.
- * Autor: Joao Sanchez (Electrical Math Engine & Curriculum Content Architect)
  * Materia: Circuitos Eléctricos (Clave 31358 - UAA, ISC 5-A)
  *
- * Cumple con el estándar físico-matemático de Sadiku / Hayt / Boylestad
- * y las especificaciones de Docs nosotros/01_PROJECT_SPEC.md y 02_DATA_DICTIONARY.md.
- * ============================================================================
+ * Basado en las convenciones estándar de análisis de circuitos (Sadiku / Hayt / Boylestad).
  */
 
-// ============================================================================
-// 1. CONSTANTES FÍSICAS Y VALORES COMERCIALES ESTÁNDAR
-// ============================================================================
+// 1. Constantes físicas y valores comerciales estándar
 
 /** Valores estándar comerciales de potencia para resistencias (Watts) */
 export const STANDARD_RESISTOR_WATTAGES = [0.125, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0]
@@ -24,9 +17,7 @@ export const DEFAULT_TOLERANCE_PERCENT = 2.0
 /** Epsilon para comparaciones numéricas de punto flotante */
 const EPSILON = 1e-9
 
-// ============================================================================
-// 2. LEY DE OHM (V = I * R)
-// ============================================================================
+// 2. Ley de Ohm (V = I * R)
 
 /**
  * Calcula el voltaje a partir de la corriente y la resistencia (V = I * R).
@@ -76,9 +67,7 @@ export function calcResistance(voltageVolts, currentAmps) {
   return voltageVolts / currentAmps
 }
 
-// ============================================================================
-// 3. POTENCIA ELÉCTRICA EN CD (P = V * I = I² * R = V² / R)
-// ============================================================================
+// 3. Potencia eléctrica en CD (P = V * I = I² * R = V² / R)
 
 /**
  * Calcula la potencia a partir de Voltaje y Corriente (P = V * I).
@@ -159,9 +148,7 @@ export function recommendResistorWattage(powerWatts) {
   return STANDARD_RESISTOR_WATTAGES[STANDARD_RESISTOR_WATTAGES.length - 1]
 }
 
-// ============================================================================
-// 4. RESISTENCIAS EN SERIE Y PARALELO (Req)
-// ============================================================================
+// 4. Resistencias en serie y paralelo (Req)
 
 /**
  * Calcula la resistencia equivalente de un arreglo de resistencias en serie.
@@ -215,9 +202,7 @@ export function calcTwoParallel(r1, r2) {
   return (r1 * r2) / (r1 + r2)
 }
 
-// ============================================================================
-// 5. DIVISORES DE VOLTAJE Y CORRIENTE
-// ============================================================================
+// 5. Divisores de voltaje y corriente
 
 /**
  * Divisor de Voltaje: Vx = Vs * (Rx / Rtotal)
@@ -286,9 +271,7 @@ export function calcCurrentDividerMulti(sourceCurrent, targetResistor, parallelR
   return sourceCurrent * (req / targetResistor)
 }
 
-// ============================================================================
-// 6. LEYES DE KIRCHHOFF (LCK y LVK)
-// ============================================================================
+// 6. Leyes de Kirchhoff (LCK y LVK)
 
 /**
  * Verifica la Ley de Corrientes de Kirchhoff (LCK): ∑ I_entran = ∑ I_salen.
@@ -329,9 +312,7 @@ export function verifyKVL(voltagesInLoop = [], tolerance = 1e-4) {
   }
 }
 
-// ============================================================================
-// 7. VALIDADOR DE TOLERANCIA FÍSICA (±2% Estándar del Proyecto)
-// ============================================================================
+// 7. Validador de tolerancia física (±2% por defecto)
 
 /**
  * Valida si un valor calculado o ingresado por el usuario cae dentro de la tolerancia permitida.
@@ -366,9 +347,7 @@ export function getRelativeErrorPercent(actual, expected) {
   return Math.abs((actual - expected) / expected) * 100
 }
 
-// ============================================================================
-// 8. FORMATEO Y PARSEO DE UNIDADES DE INGENIERÍA (SI PREFIXES)
-// ============================================================================
+// 8. Formateo y parseo de unidades de ingeniería (prefijos SI)
 
 const SI_PREFIXES = [
   { factor: 1e9, prefix: 'G' },
@@ -447,9 +426,7 @@ export function parseEngineering(input) {
   return baseNum * mult
 }
 
-// ============================================================================
-// 9. FUNCIONES DE EXPANSIÓN (TRANSITORIOS RC/RL, THÉVENIN Y POTENCIA EN CA - UNIDADES II-V)
-// ============================================================================
+// 9. Funciones de expansión (transitorios RC/RL, Thévenin y potencia en CA)
 
 /**
  * Calcula la constante de tiempo tau (τ = R * C) de un circuito RC.
@@ -570,9 +547,7 @@ export function calcPowerFactor(pWatts, sVA) {
   return Math.min(1.0, Number(fp.toFixed(4)))
 }
 
-// ============================================================================
-// 10. EXPORTACIÓN POR DEFECTO DEL SOLVER
-// ============================================================================
+// 10. Exportación por defecto del solver
 
 const circuitSolver = {
   // Constantes

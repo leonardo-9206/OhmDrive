@@ -1,5 +1,5 @@
 /**
- * OhmDrive — Circuitos de referencia para los 6 niveles de la rúbrica (US-08R).
+ * OhmDrive — Circuitos de referencia para los 6 niveles de corriente directa.
  *
  * Sirven para dos cosas:
  *  1. Probar visualmente <CircuitCanvas /> en /dev/circuits.

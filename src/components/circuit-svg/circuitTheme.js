@@ -1,6 +1,6 @@
 /**
  * OhmDrive — Circuit SVG Engine: tokens, geometry helpers & formatters.
- * Colores tomados 1:1 de 03_DESIGN_SYSTEM.md (paleta Cyber-PCB).
+ * Paleta de colores Cyber-PCB del proyecto.
  */
 
 export const VIEWBOX = { width: 360, height: 240 }

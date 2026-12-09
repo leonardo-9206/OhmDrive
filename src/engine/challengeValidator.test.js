@@ -16,9 +16,9 @@ function test(name, fn) {
   }
 }
 
-console.log('⚡ Iniciando pruebas de challengeValidator.js (3 Unidades · 6 Niveles · 24 Retos)...')
+console.log('Iniciando pruebas de challengeValidator.js (3 Unidades · 6 Niveles · 24 Retos)...')
 
-// 1. Validate all 24 official rubric challenges across all 3 sectors
+// 1. Validar los 24 ejercicios de los 3 sectores
 for (const sector of sectorsList) {
   for (const lesson of sector.lessons) {
     for (const ch of lesson.challenges) {

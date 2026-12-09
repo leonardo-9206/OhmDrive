@@ -1,4 +1,4 @@
-/* OhmDrive — animaciones del motor SVG de circuitos (US-04) */
+/* OhmDrive — animaciones del motor SVG de circuitos */
 
 /* Flujo de electrones: el patrón "6 10" mide 16px, así que avanzar 16px = un ciclo sin saltos. */
 .ohm-flow {
@@ -51,7 +51,7 @@
   100% { opacity: 0; transform: scale(1.8); }
 }
 
-/* Estado térmico (US-13): resplandor pulsante, ondas de calor y humo */
+/* Estado térmico: resplandor pulsante, ondas de calor y humo */
 .ohm-heat-pulse {
   animation: ohm-heat-pulse 0.9s ease-in-out infinite;
 }

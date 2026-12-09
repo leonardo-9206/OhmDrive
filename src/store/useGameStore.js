@@ -33,14 +33,14 @@ export const initialUserState = {
   isGuest: true,
 }
 
-// Rubric Criteria 2, 9 & 10: Exactly 3 Units in DC, all unlocked from the start for free navigation
+// 3 Unidades en CD, todas accesibles desde el inicio para navegación libre
 export const initialSectorProgress = {
   1: { isUnlocked: true, title: 'Distrito Ohm', completedNodes: 0, totalNodes: 2 },
   2: { isUnlocked: true, title: 'Red de Distribución', completedNodes: 0, totalNodes: 2 },
   3: { isUnlocked: true, title: 'Núcleo Kirchhoff', completedNodes: 0, totalNodes: 2 },
 }
 
-// Rubric Criteria 4, 8, 9 & 10: Exactly 6 Levels with status, hits, errors, best score & persistence
+// 6 Niveles con estado, aciertos, errores, mejor puntaje y persistencia
 export const initialLevelStats = {
   1: { isCompleted: false, status: 'pending', bestScorePoints: 0, lastCorrectCount: 0, lastErrorCount: 0, attemptsCount: 0, updatedAt: null },
   2: { isCompleted: false, status: 'pending', bestScorePoints: 0, lastCorrectCount: 0, lastErrorCount: 0, attemptsCount: 0, updatedAt: null },
@@ -101,7 +101,7 @@ export const useGameStore = create(
         })
       },
 
-      // Official Rubric Level Completion (Criteria 8, 9 & 10)
+      // Registro de resultados al completar un nivel
       recordLevelResults: ({
         lessonId,
         correctCount = 0,

@@ -30,9 +30,7 @@ import circuitSolver, {
   formatEngineering
 } from '../engine/circuitSolver'
 
-// ============================================================================
-// PLANTILLAS DE CIRCUITOS DEL MODO LIBRE (CYBERLAB SANDBOX)
-// ============================================================================
+// Plantillas de circuitos del modo libre (CyberLab Sandbox)
 
 const LAB_TEMPLATES = [
   {
@@ -101,9 +99,7 @@ export default function CyberLabPage() {
   const [mixR2, setMixR2] = useState(200)
   const [mixR3, setMixR3] = useState(300)
 
-  // ==========================================================================
-  // CÁLCULOS MATEMÁTICOS EN TIEMPO REAL
-  // ==========================================================================
+  // Cálculos matemáticos en tiempo real
 
   // 1. Plantilla Ley de Ohm
   const ohmData = useMemo(() => {
@@ -326,9 +322,7 @@ export default function CyberLabPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-5 px-3 py-4 sm:px-6">
-      {/* ==================================================================== */}
-      {/* HEADER DEL CYBERLAB */}
-      {/* ==================================================================== */}
+      {/* Encabezado de CyberLab */}
       <header className="rounded-2xl border border-neon-ohm/40 bg-pcb-panel p-4 shadow-lg sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
@@ -392,9 +386,7 @@ export default function CyberLabPage() {
         </div>
       </header>
 
-      {/* ==================================================================== */}
-      {/* ÁREA PRINCIPAL: LIENZO SVG + INSTRUMENTACIÓN */}
-      {/* ==================================================================== */}
+      {/* Área principal: lienzo SVG e instrumentación */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* LIENZO SVG DE CIRCUITO */}
         <div className="flex flex-col rounded-2xl border border-pcb-trace bg-pcb-panel p-4 shadow-xl lg:col-span-7">
@@ -616,9 +608,7 @@ export default function CyberLabPage() {
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* PANEL INFERIOR: CONTROLES DESLIZANTES (SLIDERS) */}
-      {/* ==================================================================== */}
+      {/* Panel inferior: controles deslizantes */}
       <div className="rounded-2xl border border-pcb-trace bg-pcb-panel p-4 shadow-xl sm:p-6">
         <div className="flex items-center justify-between border-b border-pcb-trace/60 pb-3">
           <div className="flex items-center gap-2 text-white">
