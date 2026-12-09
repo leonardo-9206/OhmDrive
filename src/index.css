@@ -19,6 +19,20 @@
   background-size: 20px 20px;
 }
 
+/* Responsive KaTeX display formulas: avoid horizontal clipping/scrollbars */
+.katex-display {
+  max-width: 100%;
+  margin: 0.45em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+.katex-display > .katex {
+  max-width: 100%;
+  font-size: clamp(0.82rem, 2.6vw, 1.05rem);
+}
+
 /* Custom thin dark scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

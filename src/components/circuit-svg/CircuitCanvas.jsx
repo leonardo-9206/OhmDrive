@@ -8,6 +8,7 @@ import CyberSensor from './CyberSensor'
 import Ground from './Ground'
 import UnknownComponent from './UnknownComponent'
 import { CurrentArrowHead, MeshCurrent, NodeVoltageRing, NodeVoltageTag } from './Annotations'
+import { renderSvgSubscripts } from './SvgLabelText'
 import {
   BODY_LENGTH,
   COLORS,
@@ -207,7 +208,7 @@ export default function CircuitCanvas({
             energized: energized && !isShort && flow.duration !== null,
             intensity: flow.intensity,
             heat,
-            isFaulted: heat === 'overheat',
+            isFaulted: heat === 'overheat' || (component.type === 'cyber_led' && fault?.type === 'overheat'),
             isFilled: slotValues[component.id] !== undefined && slotValues[component.id] !== null,
             ids,
           })
@@ -297,7 +298,7 @@ function TextBlock({ box, lines, thermal }) {
             strokeWidth={3}
             paintOrder="stroke"
           >
-            {ln.text}
+            {renderSvgSubscripts(ln.text)}
           </text>
         )
       })}

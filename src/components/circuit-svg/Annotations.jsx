@@ -1,4 +1,5 @@
 import { COLORS } from './circuitTheme'
+import { renderSvgSubscripts } from './SvgLabelText'
 
 /**
  * Anotaciones didácticas para los niveles de Kirchhoff, nodos y mallas (US-08R).
@@ -40,7 +41,7 @@ export function NodeVoltageTag({ box, text }) {
         fontWeight={700}
         fill={COLORS.volt}
       >
-        {text}
+        {renderSvgSubscripts(text)}
       </text>
     </g>
   )
@@ -93,7 +94,7 @@ export function MeshCurrent({ cx, cy, r = 22, label, clockwise = true }) {
         strokeWidth={3}
         paintOrder="stroke"
       >
-        {label}
+        {renderSvgSubscripts(label)}
       </text>
     </g>
   )

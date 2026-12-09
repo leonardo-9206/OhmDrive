@@ -60,7 +60,7 @@ const CODEX_FORMULAS = [
     title: 'Divisor de Voltaje y de Corriente',
     accent: 'border-neon-amp/40 text-neon-amp',
     formula: 'V_x = V_s \\cdot \\frac{R_x}{R_{eq}} \\qquad I_x = I_s \\cdot \\frac{R_{eq}}{R_x}',
-    unitsNote: 'V_x en serie · I_x en paralelo',
+    unitsNote: '$V_x$ en serie · $I_x$ en paralelo',
     summary: 'Permiten hallar directamente el voltaje de un resistor en serie o la corriente de una rama en paralelo.',
   },
   {
@@ -194,7 +194,9 @@ export default function CodexPage() {
               <div className="rounded-xl border border-pcb-trace bg-pcb-base px-3 py-2 text-center">
                 <FormulaText formula={card.formula} block />
               </div>
-              <p className="font-mono text-[11px] text-slate-400">{card.unitsNote}</p>
+              <div className="font-mono text-[11px] text-slate-400">
+                <FormulaText text={card.unitsNote} />
+              </div>
             </div>
           </article>
         ))}

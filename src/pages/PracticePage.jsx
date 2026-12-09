@@ -18,8 +18,8 @@ import {
 import { sectorsList, getAllLessons } from '../data/sectors'
 import { validateChallenge } from '../engine/challengeValidator'
 import { useGameStore } from '../store/useGameStore'
-import { recordPracticeSession } from '../services/supabaseClient'
 import { playHint, playShock, playSuccess } from '../utils/soundEngine'
+import { shuffleOptions } from '../utils/shuffleOptions'
 import { FormulaText, NeonButton, NumericUnitInput } from '../components/ui'
 import KiloMascot from '../components/mascot/KiloMascot'
 import CircuitCanvas from '../components/circuit-svg/CircuitCanvas'
@@ -92,6 +92,15 @@ function PracticeMarkdown({ content }) {
             </h4>
           )
         }
+        const bullet = line.match(/^[*-]\s+(.*)$/)
+        if (bullet) {
+          return (
+            <div key={idx} className="flex gap-2">
+              <span aria-hidden="true" className="select-none text-neon-volt">•</span>
+              <div className="min-w-0 flex-1">{renderBold(bullet[1], idx)}</div>
+            </div>
+          )
+        }
         return <div key={idx}>{renderBold(line, idx)}</div>
       })}
     </div>
@@ -99,8 +108,8 @@ function PracticeMarkdown({ content }) {
 }
 
 export default function PracticePage() {
-  const user = useGameStore((s) => s.user)
   const addWatts = useGameStore((s) => s.addWatts)
+  const [sessionSeed, setSessionSeed] = useState(() => String(Date.now()))
 
   // Build topic filters from the official 3 Units / 6 Levels
   const allLessons = useMemo(() => getAllLessons(), [])
@@ -188,18 +197,10 @@ export default function PracticePage() {
         if (finalWatts > 0) {
           addWatts(finalWatts)
         }
-        recordPracticeSession({
-          userId: user?.userId,
-          sectorId: activeTopic?.sectorId ?? null,
-          practiceMode,
-          questionsSolved: finalSolved,
-          correctAnswers: finalCorrect,
-          wattsEarned: finalWatts,
-        }).catch(() => {})
       }
       setPhase(PHASES.SUMMARY)
     },
-    [addWatts, activeTopic, practiceMode, user?.userId]
+    [addWatts]
   )
 
   // Countdown timer for Sobrecarga Contrarreloj (120s)
@@ -228,6 +229,7 @@ export default function PracticePage() {
     if (!pool.length) return
     const shuffled = shuffleArray(pool)
     sessionSavedRef.current = false
+    setSessionSeed(String(Date.now()))
     setQueue(shuffled)
     setQueueIdx(0)
     setQuestionsSolved(0)
@@ -293,8 +295,17 @@ export default function PracticePage() {
     }
   }
 
+  const shuffledOptions = useMemo(
+    () =>
+      shuffleOptions(
+        challenge?.options || [],
+        `${challenge?.challenge_id || ''}-${sessionSeed}-${queueIdx}`
+      ),
+    [challenge?.challenge_id, challenge?.options, sessionSeed, queueIdx]
+  )
+
   const selectedOption =
-    challenge?.options?.find((opt) => opt.id === selectedOptionId) || null
+    shuffledOptions.find((opt) => opt.id === selectedOptionId) || null
 
   const slotValues = useMemo(() => {
     if (!challenge || challenge.interaction_type !== 'component_slot' || !selectedOption) {
@@ -647,11 +658,12 @@ export default function PracticePage() {
                   unitOptions={challenge.unit_options}
                   tolerancePercent={challenge.solution_json?.tolerance_percent ?? 3}
                   disabled={feedbackState !== FEEDBACK.NONE}
+                  onSubmit={hasSelection ? handleCheckAnswer : undefined}
                 />
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-2">
-                {(challenge.options || []).map((opt) => {
+                {shuffledOptions.map((opt) => {
                   const isSelected = selectedOptionId === opt.id
                   return (
                     <button
