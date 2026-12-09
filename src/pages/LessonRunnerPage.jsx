@@ -276,27 +276,7 @@ export default function LessonRunnerPage() {
   const startedAtRef = useRef(Date.now())
   const completionRecordedRef = useRef(false)
 
-  if (!lesson || !sector) {
-    return (
-      <div className="bg-pcb-grid mx-auto flex min-h-[100dvh] max-w-md flex-col items-center justify-center border-x border-pcb-trace/40 bg-pcb-base px-6 text-center text-slate-100 md:max-w-5xl">
-        <KiloMascot state="shock" size="lg" />
-        <h1 className="mt-4 font-display text-xl font-bold text-white">
-          Nivel #{lessonId} no encontrado
-        </h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Este nivel aún no está disponible en el banco local de unidades.
-        </p>
-        <div className="mt-6 w-full max-w-xs">
-          <NeonButton variant="volt" fullWidth onClick={() => navigate('/')}>
-            Volver al Selector
-          </NeonButton>
-        </div>
-      </div>
-    )
-  }
-
   const challenge = challenges[challengeIdx] || null
-  const kiloState = resolveKiloState(machineState, challenge?.kilo_emotion, currentFuses)
 
   const shuffledOptions = useMemo(
     () => shuffleOptions(challenge?.options || [], `${challenge?.challenge_id || ''}-${sessionSeed}`),
@@ -316,6 +296,27 @@ export default function LessonRunnerPage() {
     if (!slotComp || selectedOption.numeric_value == null) return {}
     return { [slotComp.id]: selectedOption.numeric_value }
   }, [challenge, selectedOption])
+
+  if (!lesson || !sector) {
+    return (
+      <div className="bg-pcb-grid mx-auto flex min-h-[100dvh] max-w-md flex-col items-center justify-center border-x border-pcb-trace/40 bg-pcb-base px-6 text-center text-slate-100 md:max-w-5xl">
+        <KiloMascot state="shock" size="lg" />
+        <h1 className="mt-4 font-display text-xl font-bold text-white">
+          Nivel #{lessonId} no encontrado
+        </h1>
+        <p className="mt-2 text-sm text-slate-400">
+          Este nivel aún no está disponible en el banco local de unidades.
+        </p>
+        <div className="mt-6 w-full max-w-xs">
+          <NeonButton variant="volt" fullWidth onClick={() => navigate('/')}>
+            Volver al Selector
+          </NeonButton>
+        </div>
+      </div>
+    )
+  }
+
+  const kiloState = resolveKiloState(machineState, challenge?.kilo_emotion, currentFuses)
 
   const hasSelection = (() => {
     if (!challenge) return false

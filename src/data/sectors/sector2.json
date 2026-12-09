@@ -300,7 +300,7 @@
             { "type": "current_arrow", "target": "WT", "label": "I = 2 mA" }
           ]
         },
-        "steps_markdown": "1. **Datos:** $V_s = 10\\text{ V}$, $R_1 = 2000\\ \\Omega$, $R_2 = 3000\\ \\Omega$.\n2. **Suma de resistencias en serie:**\n$$R_{eq} = R_1 + R_2 = 2000 + 3000 = 5000\\ \\Omega = 5\\text{ k}\\Omega$$\n3. **Aplicamos la fórmula del divisor de tensión en $R_2$:**\n$$V_{\\text{out}} = V_{R_2} = V_s \\cdot \\frac{R_2}{R_1 + R_2} = 10\\text{ V} \\cdot \\frac{3000\\ \\Omega}{5000\\ \\Omega} = 10 \\times 0.6 = 6.0\\text{ V}$$\n4. **Verificación:** $V_{R_1} = 10 - 6 = 4\\text{ V}$, cumpliendo $V_s = 4 + 6 = 10\\text{ V}$.",
+        "steps_markdown": "1. **Datos:** $V_s = 10\\text{ V}$, $R_1 = 2000\\ \\Omega$, $R_2 = 3000\\ \\Omega$.\n2. **Suma de resistencias en serie:**\n$$R_{eq} = R_1 + R_2 = 2000 + 3000 = 5000\\ \\Omega = 5\\text{ k}\\Omega$$\n3. **Aplicamos la fórmula del divisor de tensión en $R_2$:**\n$$V_{\\text{out}} = V_{R_2} = V_s \\cdot \\frac{R_2}{R_1 + R_2}$$\n$$V_{\\text{out}} = 10\\text{ V} \\cdot \\frac{3000\\ \\Omega}{5000\\ \\Omega} = 10 \\times 0.6 = 6.0\\text{ V}$$\n4. **Verificación:** $V_{R_1} = 10 - 6 = 4\\text{ V}$, cumpliendo $V_s = 4 + 6 = 10\\text{ V}$.",
         "final_result": "Vout = 6.0 V"
       },
       "challenges": [

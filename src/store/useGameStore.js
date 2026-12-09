@@ -240,13 +240,18 @@ export const useGameStore = create(
     {
       name: 'ohmdrive_local_state_v1',
       storage: createJSONStorage(() => localStorage),
+      partialize: (state) => {
+        const { musicEnabled: _ignoredMusic, ...persisted } = state
+        return persisted
+      },
       merge: (persistedState, currentState) => {
         if (!persistedState || typeof persistedState !== 'object') {
-          return currentState
+          return { ...currentState, musicEnabled: false }
         }
         return {
           ...currentState,
           ...persistedState,
+          musicEnabled: false,
           sectorProgress: {
             ...initialSectorProgress,
             ...(persistedState.sectorProgress || {}),
