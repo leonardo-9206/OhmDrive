@@ -53,33 +53,30 @@
           "interaction_type": "multiple_choice",
           "difficulty": "basic",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Balance de corrientes en un nodo: entran 3.5 A y 2.0 A, y salen 1.5 A más una corriente Ix. ¿Cuánto vale Ix?",
-          "prompt_text": "En un nodo central convergen dos corrientes entrantes I1 = 3.5 A e I2 = 2.0 A, y dos salientes: I3 = 1.5 A y una corriente desconocida Ix. ¿Cuánto vale Ix según la LCK?",
+          "kilo_dialogue": "¡Balancea las corrientes del nodo con LCK!",
+          "prompt_text": "En un nodo central convergen dos corrientes entrantes $I_1 = 3.5\\text{ A}$ e $I_2 = 2.0\\text{ A}$, y dos salientes: $I_3 = 1.5\\text{ A}$ y una corriente desconocida $I_x$. ¿Cuánto vale $I_x$ según la LCK?",
           "circuit_config_json": {
             "template": "kcl_node_dc",
             "is_energized_initially": true,
             "current_speed_amps": 4.0,
             "nodes": [
-              { "id": "T0", "x": 60, "y": 50 },
-              { "id": "T1", "x": 180, "y": 50, "label": "Nodo A" },
-              { "id": "T2", "x": 300, "y": 50 },
-              { "id": "B0", "x": 60, "y": 190, "label": "GND", "is_ground": true },
-              { "id": "B1", "x": 180, "y": 190 },
-              { "id": "B2", "x": 300, "y": 190 }
+              { "id": "IN1", "x": 55, "y": 55 },
+              { "id": "IN2", "x": 55, "y": 185 },
+              { "id": "A", "x": 180, "y": 120, "label": "Nodo A" },
+              { "id": "OUT1", "x": 305, "y": 55 },
+              { "id": "OUT2", "x": 305, "y": 185 }
             ],
             "components": [
-              { "id": "IS1", "type": "current_source_dc", "from": "B0", "to": "T0", "label": "I1", "value": 3.5, "unit": "A", "current_amps": 3.5 },
-              { "id": "WT1", "type": "wire", "from": "T0", "to": "T1", "current_amps": 3.5 },
-              { "id": "R1", "type": "resistor", "from": "T1", "to": "B1", "label": "I3", "value": 4, "unit": "Ω", "current_amps": 1.5 },
-              { "id": "WT2", "type": "wire", "from": "T1", "to": "T2", "current_amps": 4.0 },
-              { "id": "R2", "type": "resistor", "from": "T2", "to": "B2", "label": "Ix", "value": 4, "unit": "Ω", "current_amps": 4.0 },
-              { "id": "WB2", "type": "wire", "from": "B2", "to": "B1", "current_amps": 4.0 },
-              { "id": "WB1", "type": "wire", "from": "B1", "to": "B0", "current_amps": 5.5 }
+              { "id": "W_IN1", "type": "wire", "from": "IN1", "to": "A", "current_amps": 3.5 },
+              { "id": "W_IN2", "type": "wire", "from": "IN2", "to": "A", "current_amps": 2.0 },
+              { "id": "W_OUT1", "type": "wire", "from": "A", "to": "OUT1", "current_amps": 1.5 },
+              { "id": "W_OUT2", "type": "wire", "from": "A", "to": "OUT2", "current_amps": 4.0 }
             ],
             "annotations": [
-              { "type": "current_arrow", "target": "WT1", "label": "3.5 A" },
-              { "type": "current_arrow", "target": "R1", "label": "1.5 A" },
-              { "type": "current_arrow", "target": "R2", "label": "Ix = ?" }
+              { "type": "current_arrow", "target": "W_IN1", "label": "I_1 = 3.5 A" },
+              { "type": "current_arrow", "target": "W_IN2", "label": "I_2 = 2.0 A" },
+              { "type": "current_arrow", "target": "W_OUT1", "label": "I_3 = 1.5 A" },
+              { "type": "current_arrow", "target": "W_OUT2", "label": "I_x = ?" }
             ]
           },
           "options": [
@@ -106,8 +103,8 @@
           "interaction_type": "multiple_choice",
           "difficulty": "basic",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "LVK en una malla cerrada: la fuente suministra 18 V y dos resistencias consumen 5 V y 7 V. ¿Cuánto cae en la tercera?",
-          "prompt_text": "En una malla cerrada, una fuente entrega Vs = 18 V a tres resistores en serie donde se miden caídas de VR1 = 5 V y VR2 = 7 V. Según la LVK, ¿cuál es la caída de tensión VR3 en el tercer resistor?",
+          "kilo_dialogue": "¡Conservación de energía en el lazo cerrado!",
+          "prompt_text": "En una malla cerrada, una fuente entrega $V_s = 18\\text{ V}$ a tres resistores en serie donde se miden caídas de $V_{R1} = 5\\text{ V}$ y $V_{R2} = 7\\text{ V}$. Según la LVK, ¿cuál es la caída de tensión $V_{R3}$ en el tercer resistor?",
           "circuit_config_json": {
             "template": "series_dc",
             "is_energized_initially": true,
@@ -120,9 +117,9 @@
             ],
             "components": [
               { "id": "VS1", "type": "voltage_source_dc", "from": "N4", "to": "N1", "label": "Vs", "value": 18, "unit": "V", "current_amps": 0.5 },
-              { "id": "R1", "type": "resistor", "from": "N1", "to": "N2", "label": "5V", "value": 10, "unit": "Ω", "current_amps": 0.5 },
-              { "id": "R2", "type": "resistor", "from": "N2", "to": "N3", "label": "7V", "value": 14, "unit": "Ω", "current_amps": 0.5 },
-              { "id": "R3", "type": "resistor", "from": "N3", "to": "N4", "label": "VR3", "value": 12, "unit": "Ω", "current_amps": 0.5 }
+              { "id": "R1", "type": "resistor", "from": "N1", "to": "N2", "label": "V_R1 = 5 V", "value": null, "unit": "", "current_amps": 0.5 },
+              { "id": "R2", "type": "resistor", "from": "N2", "to": "N3", "label": "V_R2 = 7 V", "value": null, "unit": "", "current_amps": 0.5 },
+              { "id": "R3", "type": "resistor", "from": "N3", "to": "N4", "label": "V_R3 = ?", "value": null, "unit": "", "current_amps": 0.5 }
             ],
             "annotations": [
               { "type": "current_arrow", "target": "R1", "label": "I" }
@@ -152,7 +149,7 @@
           "interaction_type": "numeric_input",
           "difficulty": "normal",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Tres resistencias en serie de 200, 500 y 500 Ohms con 36 V. Aplica LVK para calcular la corriente.",
+          "kilo_dialogue": "¡Aplica LVK y despeja la corriente del lazo!",
           "prompt_text": "En un lazo cerrado, una fuente de Vs = 36 V alimenta tres resistencias en serie: R1 = 200 Ω, R2 = 500 Ω y R3 = 500 Ω. Aplica la LVK para calcular la corriente I que recorre el circuito.",
           "circuit_config_json": {
             "template": "series_dc",
@@ -200,33 +197,30 @@
           "interaction_type": "numeric_input",
           "difficulty": "normal",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Al nodo entran 500 mA y salen dos ramas con 180 mA y 220 mA. ¿Cuánta corriente fluye por la tercera?",
-          "prompt_text": "A un nodo principal llega una corriente de entrada de I_in = 500 mA y salen tres ramas. Si la rama 1 conduce I1 = 180 mA y la rama 2 conduce I2 = 220 mA, calcula la corriente I3 de la tercera rama.",
+          "kilo_dialogue": "¡Balancea las 3 ramas salientes del nodo!",
+          "prompt_text": "A un nodo principal llega una corriente de entrada de $I_{in} = 500\\text{ mA}$ y salen tres ramas. Si la rama 1 conduce $I_1 = 180\\text{ mA}$ y la rama 2 conduce $I_2 = 220\\text{ mA}$, calcula la corriente $I_3$ de la tercera rama.",
           "circuit_config_json": {
             "template": "kcl_node_dc",
             "is_energized_initially": true,
             "current_speed_amps": 0.5,
             "nodes": [
-              { "id": "T0", "x": 60, "y": 50 },
-              { "id": "T1", "x": 180, "y": 50, "label": "Nodo" },
-              { "id": "T2", "x": 300, "y": 50 },
-              { "id": "B0", "x": 60, "y": 190, "label": "GND", "is_ground": true },
-              { "id": "B1", "x": 180, "y": 190 },
-              { "id": "B2", "x": 300, "y": 190 }
+              { "id": "IN", "x": 45, "y": 120 },
+              { "id": "A", "x": 165, "y": 120, "label": "Nodo A" },
+              { "id": "OUT1", "x": 305, "y": 48 },
+              { "id": "OUT2", "x": 315, "y": 120 },
+              { "id": "OUT3", "x": 305, "y": 192 }
             ],
             "components": [
-              { "id": "IS1", "type": "current_source_dc", "from": "B0", "to": "T0", "label": "I_in", "value": 0.5, "unit": "A", "current_amps": 0.5 },
-              { "id": "WT1", "type": "wire", "from": "T0", "to": "T1", "current_amps": 0.5 },
-              { "id": "R1", "type": "resistor", "from": "T1", "to": "B1", "label": "I1", "value": 10, "unit": "Ω", "current_amps": 0.18 },
-              { "id": "WT2", "type": "wire", "from": "T1", "to": "T2", "current_amps": 0.32 },
-              { "id": "R2", "type": "resistor", "from": "T2", "to": "B2", "label": "I2", "value": 10, "unit": "Ω", "current_amps": 0.22 },
-              { "id": "WB2", "type": "wire", "from": "B2", "to": "B1", "current_amps": 0.22 },
-              { "id": "WB1", "type": "wire", "from": "B1", "to": "B0", "current_amps": 0.5 }
+              { "id": "W_IN", "type": "wire", "from": "IN", "to": "A", "current_amps": 0.5 },
+              { "id": "W_OUT1", "type": "wire", "from": "A", "to": "OUT1", "current_amps": 0.18 },
+              { "id": "W_OUT2", "type": "wire", "from": "A", "to": "OUT2", "current_amps": 0.22 },
+              { "id": "W_OUT3", "type": "wire", "from": "A", "to": "OUT3", "current_amps": 0.1 }
             ],
             "annotations": [
-              { "type": "current_arrow", "target": "WT1", "label": "500 mA" },
-              { "type": "current_arrow", "target": "R1", "label": "180 mA" },
-              { "type": "current_arrow", "target": "R2", "label": "220 mA" }
+              { "type": "current_arrow", "target": "W_IN", "label": "I_in = 500 mA" },
+              { "type": "current_arrow", "target": "W_OUT1", "label": "I_1 = 180 mA" },
+              { "type": "current_arrow", "target": "W_OUT2", "label": "I_2 = 220 mA" },
+              { "type": "current_arrow", "target": "W_OUT3", "label": "I_3 = ?" }
             ]
           },
           "unit_options": ["A", "mA", "V", "Ω", "W"],
@@ -302,31 +296,43 @@
           "interaction_type": "multiple_choice",
           "difficulty": "basic",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Al aplicar el método nodal a un circuito de N = 4 nodos con 1 nodo a tierra, ¿cuántas ecuaciones independientes se formulan?",
-          "prompt_text": "Al aplicar el método de tensiones nodales a un circuito que cuenta con N = 4 nodos esenciales, ¿cuántas ecuaciones de nodo linealmente independientes se deben formular si se selecciona 1 nodo como referencia (GND)?",
+          "kilo_dialogue": "¡Cuenta bien los nodos esenciales respecto a tierra!",
+          "prompt_text": "Al aplicar el método de tensiones nodales a un circuito que cuenta con $N = 4$ nodos esenciales, ¿cuántas ecuaciones de nodo linealmente independientes se deben formular si se selecciona 1 nodo como referencia (GND)?",
           "circuit_config_json": {
-            "template": "two_mesh_dc",
+            "template": "nodal_four_nodes_dc",
             "is_energized_initially": true,
             "current_speed_amps": 1.0,
             "nodes": [
-              { "id": "TL", "x": 40, "y": 50 },
-              { "id": "A", "x": 180, "y": 50, "label": "Nodo 1" },
-              { "id": "TR", "x": 320, "y": 50, "label": "Nodo 2" },
-              { "id": "BL", "x": 40, "y": 190 },
-              { "id": "BM", "x": 180, "y": 190, "label": "GND", "is_ground": true },
-              { "id": "BR", "x": 320, "y": 190 }
+              { "id": "T0", "x": 38, "y": 55 },
+              { "id": "N1", "x": 100, "y": 55 },
+              { "id": "N2", "x": 180, "y": 55 },
+              { "id": "N3", "x": 260, "y": 55 },
+              { "id": "T4", "x": 322, "y": 55 },
+              { "id": "B0", "x": 38, "y": 190 },
+              { "id": "B1", "x": 100, "y": 190 },
+              { "id": "B2", "x": 180, "y": 190, "label": "GND", "is_ground": true },
+              { "id": "B3", "x": 260, "y": 190 },
+              { "id": "B4", "x": 322, "y": 190 }
             ],
             "components": [
-              { "id": "VS1", "type": "voltage_source_dc", "from": "BL", "to": "TL", "label": "Vs1", "value": 12, "unit": "V", "current_amps": 1.0 },
-              { "id": "R1", "type": "resistor", "from": "TL", "to": "A", "label": "R1", "value": 2, "unit": "Ω", "current_amps": 1.0 },
-              { "id": "R3", "type": "resistor", "from": "A", "to": "BM", "label": "R3", "value": 4, "unit": "Ω", "current_amps": 0.5 },
-              { "id": "R2", "type": "resistor", "from": "A", "to": "TR", "label": "R2", "value": 4, "unit": "Ω", "current_amps": 0.5 },
-              { "id": "VS2", "type": "voltage_source_dc", "from": "BR", "to": "TR", "label": "Vs2", "value": 6, "unit": "V", "current_amps": -0.5 },
-              { "id": "WBR", "type": "wire", "from": "BR", "to": "BM", "current_amps": 0.5 },
-              { "id": "WBL", "type": "wire", "from": "BM", "to": "BL", "current_amps": 1.0 }
+              { "id": "IS1", "type": "current_source_dc", "from": "B0", "to": "T0", "label": "I_s1", "value": 2, "unit": "A", "current_amps": 2.0 },
+              { "id": "WT0", "type": "wire", "from": "T0", "to": "N1", "current_amps": 2.0 },
+              { "id": "R1", "type": "resistor", "from": "N1", "to": "B1", "label": "R1", "value": 4, "unit": "Ω", "current_amps": 1.2 },
+              { "id": "R2", "type": "resistor", "from": "N1", "to": "N2", "label": "R2", "value": 4, "unit": "Ω", "current_amps": 0.8 },
+              { "id": "R3", "type": "resistor", "from": "N2", "to": "B2", "label": "R3", "value": 4, "unit": "Ω", "current_amps": 1.0 },
+              { "id": "R4", "type": "resistor", "from": "N2", "to": "N3", "label": "R4", "value": 4, "unit": "Ω", "current_amps": -0.2 },
+              { "id": "R5", "type": "resistor", "from": "N3", "to": "B3", "label": "R5", "value": 4, "unit": "Ω", "current_amps": 0.8 },
+              { "id": "WT4", "type": "wire", "from": "T4", "to": "N3", "current_amps": 1.0 },
+              { "id": "IS2", "type": "current_source_dc", "from": "B4", "to": "T4", "label": "I_s2", "value": 1, "unit": "A", "current_amps": 1.0 },
+              { "id": "WB0", "type": "wire", "from": "B1", "to": "B0", "current_amps": 2.0 },
+              { "id": "WB1", "type": "wire", "from": "B2", "to": "B1", "current_amps": 0.8 },
+              { "id": "WB2", "type": "wire", "from": "B2", "to": "B3", "current_amps": 0.2 },
+              { "id": "WB3", "type": "wire", "from": "B3", "to": "B4", "current_amps": 1.0 }
             ],
             "annotations": [
-              { "type": "node_voltage", "node": "A", "label": "V1" }
+              { "type": "node_voltage", "node": "N1", "label": "V_1" },
+              { "type": "node_voltage", "node": "N2", "label": "V_2" },
+              { "type": "node_voltage", "node": "N3", "label": "V_3" }
             ]
           },
           "options": [
@@ -353,28 +359,28 @@
           "interaction_type": "multiple_choice",
           "difficulty": "basic",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "En dos mallas con corrientes horarias I1 e I2, ¿cuál es la corriente neta que desciende por la rama central compartida?",
-          "prompt_text": "En un análisis de mallas con dos lazos adyacentes que comparten un resistor Rc, si la malla 1 tiene corriente de malla I1 (horaria) y la malla 2 tiene I2 (horaria), ¿cuál es la corriente neta que desciende por Rc?",
+          "kilo_dialogue": "¡Observa el sentido de ambas corrientes en la rama compartida!",
+          "prompt_text": "En un análisis de mallas con dos lazos adyacentes que comparten un resistor $R_c$, si la malla 1 tiene corriente de malla $I_1$ (horaria) y la malla 2 tiene $I_2$ (horaria), ¿cuál es la corriente neta que desciende por $R_c$?",
           "circuit_config_json": {
             "template": "two_mesh_dc",
             "is_energized_initially": true,
-            "current_speed_amps": 1.0,
+            "current_speed_amps": 2.25,
             "nodes": [
               { "id": "TL", "x": 40, "y": 50 },
-              { "id": "A", "x": 180, "y": 50, "label": "Rc" },
+              { "id": "A", "x": 180, "y": 50, "label": "A" },
               { "id": "TR", "x": 320, "y": 50 },
               { "id": "BL", "x": 40, "y": 190 },
               { "id": "BM", "x": 180, "y": 190, "label": "GND", "is_ground": true },
               { "id": "BR", "x": 320, "y": 190 }
             ],
             "components": [
-              { "id": "VS1", "type": "voltage_source_dc", "from": "BL", "to": "TL", "label": "Vs1", "value": 12, "unit": "V", "current_amps": 1.0 },
-              { "id": "R1", "type": "resistor", "from": "TL", "to": "A", "label": "R1", "value": 2, "unit": "Ω", "current_amps": 1.0 },
-              { "id": "R3", "type": "resistor", "from": "A", "to": "BM", "label": "Rc", "value": 4, "unit": "Ω", "current_amps": 0.5 },
-              { "id": "R2", "type": "resistor", "from": "A", "to": "TR", "label": "R2", "value": 4, "unit": "Ω", "current_amps": 0.5 },
-              { "id": "VS2", "type": "voltage_source_dc", "from": "BR", "to": "TR", "label": "Vs2", "value": 6, "unit": "V", "current_amps": -0.5 },
-              { "id": "WBR", "type": "wire", "from": "BR", "to": "BM", "current_amps": 0.5 },
-              { "id": "WBL", "type": "wire", "from": "BM", "to": "BL", "current_amps": 1.0 }
+              { "id": "VS1", "type": "voltage_source_dc", "from": "BL", "to": "TL", "label": "Vs1", "value": 12, "unit": "V", "current_amps": 2.25 },
+              { "id": "R1", "type": "resistor", "from": "TL", "to": "A", "label": "R1", "value": 2, "unit": "Ω", "current_amps": 2.25 },
+              { "id": "R3", "type": "resistor", "from": "A", "to": "BM", "label": "R_c", "value": 4, "unit": "Ω", "current_amps": 1.875 },
+              { "id": "R2", "type": "resistor", "from": "A", "to": "TR", "label": "R2", "value": 4, "unit": "Ω", "current_amps": 0.375 },
+              { "id": "VS2", "type": "voltage_source_dc", "from": "BR", "to": "TR", "label": "Vs2", "value": 6, "unit": "V", "current_amps": -0.375 },
+              { "id": "WBR", "type": "wire", "from": "BR", "to": "BM", "current_amps": 0.375 },
+              { "id": "WBL", "type": "wire", "from": "BM", "to": "BL", "current_amps": 2.25 }
             ],
             "annotations": [
               { "type": "mesh_current", "label": "I1", "nodes": ["TL", "A", "BM", "BL"] },
@@ -403,7 +409,7 @@
           "interaction_type": "numeric_input",
           "difficulty": "normal",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Con Vs1 = 12 V y VA = 7.5 V a través de R1 = 2 Ω, calcula la corriente I1 de la rama izquierda.",
+          "kilo_dialogue": "¡Usa la diferencia de potencial entre la fuente y el nodo A!",
           "prompt_text": "En el circuito de dos mallas del ejemplo, con Vs1 = 12 V, R1 = 2 Ω y tensión de nodo VA = 7.5 V, calcula la corriente I1 que fluye desde la fuente Vs1 hacia el nodo A.",
           "circuit_config_json": {
             "template": "two_mesh_dc",
@@ -456,7 +462,7 @@
           "interaction_type": "numeric_input",
           "difficulty": "normal",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Para el mismo circuito con VA = 7.5 V, calcula la corriente que drena la resistencia central R3 a tierra.",
+          "kilo_dialogue": "¡Último reto: calcula la corriente central hacia tierra!",
           "prompt_text": "Para el mismo circuito con VA = 7.5 V, calcula la corriente I3 que fluye verticalmente por la resistencia central R3 = 4 Ω hacia la tierra (GND = 0 V).",
           "circuit_config_json": {
             "template": "two_mesh_dc",

@@ -80,8 +80,8 @@ const WATTAGE_RATINGS = [
 export default function CyberLabPage() {
   const [activeTab, setActiveTab] = useState('ohm_power')
 
-  // --- Parámetros de la Plantilla 1: Ley de Ohm & Potencia ---
-  const [ohmVs, setOhmVs] = useState(12)
+  // --- Parámetros de la Plantilla 1: Ley de Ohm & Potencia (inicia en estado seguro: 0.12 W / 0.25 W) ---
+  const [ohmVs, setOhmVs] = useState(6)
   const [ohmR, setOhmR] = useState(300)
   const [ohmMaxWatts, setOhmMaxWatts] = useState(0.25)
 
@@ -202,25 +202,29 @@ export default function CyberLabPage() {
     }
 
     const circuitConfig = {
-      template: 'single_loop_dc',
+      template: 'current_divider_dc',
       is_energized_initially: true,
       current_speed_amps: currIs,
       nodes: [
-        { id: 'N_IS_T', x: 60, y: 60, label: 'Is+' },
-        { id: 'N_R1_T', x: 180, y: 60, label: 'R1+' },
-        { id: 'N_R2_T', x: 280, y: 60, label: 'R2+' },
-        { id: 'N_IS_B', x: 60, y: 180, label: 'GND', is_ground: true },
-        { id: 'N_R1_B', x: 180, y: 180, label: 'R1-' },
-        { id: 'N_R2_B', x: 280, y: 180, label: 'R2-' }
+        { id: 'N_IS_T', x: 55, y: 55 },
+        { id: 'N_R1_T', x: 180, y: 55, label: 'A' },
+        { id: 'N_R2_T', x: 305, y: 55 },
+        { id: 'N_IS_B', x: 55, y: 185, label: 'GND', is_ground: true },
+        { id: 'N_R1_B', x: 180, y: 185 },
+        { id: 'N_R2_B', x: 305, y: 185 }
       ],
       components: [
-        { id: 'IS1', type: 'current_source_dc', from: 'N_IS_B', to: 'N_IS_T', label: `Is = ${currIs.toFixed(1)} A`, value: currIs, unit: 'A', current_amps: currIs },
+        { id: 'IS1', type: 'current_source_dc', from: 'N_IS_B', to: 'N_IS_T', label: 'Is', value: currIs, unit: 'A', current_amps: currIs },
         { id: 'W1', type: 'wire', from: 'N_IS_T', to: 'N_R1_T', current_amps: currIs },
         { id: 'W2', type: 'wire', from: 'N_R1_T', to: 'N_R2_T', current_amps: i2 },
-        { id: 'R1', type: 'resistor', from: 'N_R1_T', to: 'N_R1_B', label: `R1 = ${currR1} Ω (${formatEngineering(i1, 'A')})`, value: currR1, unit: 'Ω', current_amps: i1 },
-        { id: 'R2', type: 'resistor', from: 'N_R2_T', to: 'N_R2_B', label: `R2 = ${currR2} Ω (${formatEngineering(i2, 'A')})`, value: currR2, unit: 'Ω', current_amps: i2 },
+        { id: 'R1', type: 'resistor', from: 'N_R1_T', to: 'N_R1_B', label: 'R1', value: currR1, unit: 'Ω', current_amps: i1 },
+        { id: 'R2', type: 'resistor', from: 'N_R2_T', to: 'N_R2_B', label: 'R2', value: currR2, unit: 'Ω', current_amps: i2 },
         { id: 'W3', type: 'wire', from: 'N_R2_B', to: 'N_R1_B', current_amps: i2 },
         { id: 'W4', type: 'wire', from: 'N_R1_B', to: 'N_IS_B', current_amps: currIs }
+      ],
+      annotations: [
+        { type: 'current_arrow', target: 'R1', label: `I_1 = ${formatEngineering(i1, 'A')}` },
+        { type: 'current_arrow', target: 'R2', label: `I_2 = ${formatEngineering(i2, 'A')}` }
       ]
     }
 
@@ -242,27 +246,28 @@ export default function CyberLabPage() {
     const kiloMessage = `Red resuelta: Req = ${rEq.toFixed(1)} Ω. Corriente de entrada Itot = ${formatEngineering(iTotal, 'A')}.`
 
     const circuitConfig = {
-      template: 'single_loop_dc',
+      template: 'mixed_dc',
       is_energized_initially: true,
       current_speed_amps: iTotal,
       nodes: [
-        { id: 'N1', x: 50, y: 60, label: `+${mixVs}V` },
-        { id: 'N_MID', x: 150, y: 60, label: 'Nodo Serie' },
-        { id: 'N_P2', x: 230, y: 60, label: 'R2+' },
-        { id: 'N_P3', x: 310, y: 60, label: 'R3+' },
-        { id: 'N_GND', x: 50, y: 180, label: 'GND', is_ground: true },
-        { id: 'N_PB2', x: 230, y: 180, label: 'R2-' },
-        { id: 'N_PB3', x: 310, y: 180, label: 'R3-' }
+        { id: 'N1', x: 50, y: 55, label: `+${mixVs}V` },
+        { id: 'N_P2', x: 185, y: 55, label: 'A' },
+        { id: 'N_P3', x: 305, y: 55 },
+        { id: 'N_GND', x: 50, y: 185, label: 'GND', is_ground: true },
+        { id: 'N_PB2', x: 185, y: 185 },
+        { id: 'N_PB3', x: 305, y: 185 }
       ],
       components: [
-        { id: 'VS1', type: 'voltage_source_dc', from: 'N_GND', to: 'N1', label: `Vs = ${mixVs}V`, value: mixVs, unit: 'V', current_amps: iTotal },
-        { id: 'R1', type: 'resistor', from: 'N1', to: 'N_MID', label: `R1 = ${mixR1} Ω`, value: mixR1, unit: 'Ω', current_amps: iTotal },
-        { id: 'W1', type: 'wire', from: 'N_MID', to: 'N_P2', current_amps: iTotal },
+        { id: 'VS1', type: 'voltage_source_dc', from: 'N_GND', to: 'N1', label: 'Vs', value: mixVs, unit: 'V', current_amps: iTotal },
+        { id: 'R1', type: 'resistor', from: 'N1', to: 'N_P2', label: 'R1', value: mixR1, unit: 'Ω', current_amps: iTotal },
         { id: 'W2', type: 'wire', from: 'N_P2', to: 'N_P3', current_amps: iR3 },
-        { id: 'R2', type: 'resistor', from: 'N_P2', to: 'N_PB2', label: `R2 = ${mixR2} Ω`, value: mixR2, unit: 'Ω', current_amps: iR2 },
-        { id: 'R3', type: 'resistor', from: 'N_P3', to: 'N_PB3', label: `R3 = ${mixR3} Ω`, value: mixR3, unit: 'Ω', current_amps: iR3 },
+        { id: 'R2', type: 'resistor', from: 'N_P2', to: 'N_PB2', label: 'R2', value: mixR2, unit: 'Ω', current_amps: iR2 },
+        { id: 'R3', type: 'resistor', from: 'N_P3', to: 'N_PB3', label: 'R3', value: mixR3, unit: 'Ω', current_amps: iR3 },
         { id: 'W3', type: 'wire', from: 'N_PB3', to: 'N_PB2', current_amps: iR3 },
         { id: 'W4', type: 'wire', from: 'N_PB2', to: 'N_GND', current_amps: iTotal }
+      ],
+      annotations: [
+        { type: 'current_arrow', target: 'R1', label: `I_T = ${formatEngineering(iTotal, 'A')}` }
       ]
     }
 
@@ -349,9 +354,9 @@ export default function CyberLabPage() {
           </div>
 
           {/* Diálogo reactivo con Kilo */}
-          <div className="flex items-center gap-3 rounded-xl border border-pcb-trace bg-pcb-base/80 p-3 sm:max-w-xs">
-            <KiloMascot state={currentLab.kiloState} size="sm" />
-            <p className="font-mono text-xs text-slate-200">
+          <div className="flex min-h-[78px] items-center gap-3 overflow-visible rounded-xl border border-pcb-trace bg-pcb-base/80 px-3 py-3.5 sm:max-w-sm">
+            <KiloMascot state={currentLab.kiloState} size="sm" className="shrink-0" />
+            <p className="font-mono text-xs leading-snug text-slate-200">
               {currentLab.kiloMessage}
             </p>
           </div>
@@ -495,7 +500,7 @@ export default function CyberLabPage() {
             {activeTab === 'voltage_divider' && (
               <>
                 <div className="rounded-xl border border-neon-volt/40 bg-pcb-base p-3 shadow-neon-volt">
-                  <span className="font-mono text-[11px] uppercase text-neon-volt">V_salida (Vout)</span>
+                  <span className="font-mono text-[11px] uppercase text-neon-volt">Voltaje Salida (Vout)</span>
                   <p className="mt-1 font-mono text-xl font-bold text-neon-volt sm:text-2xl">
                     {divData.vOut.toFixed(2)} <span className="text-xs">V</span>
                   </p>
@@ -507,13 +512,13 @@ export default function CyberLabPage() {
                   </p>
                 </div>
                 <div className="rounded-xl border border-pcb-trace bg-pcb-base p-3">
-                  <span className="font-mono text-[11px] uppercase text-neon-amp">Corriente I_lazo</span>
+                  <span className="font-mono text-[11px] uppercase text-neon-amp">Corriente de Lazo (I)</span>
                   <p className="mt-1 font-mono text-xl font-bold text-neon-amp sm:text-2xl">
                     {formatEngineering(divData.current, 'A')}
                   </p>
                 </div>
                 <div className="rounded-xl border border-pcb-trace bg-pcb-base p-3">
-                  <span className="font-mono text-[11px] uppercase text-neon-ohm">R_total (R1+R2)</span>
+                  <span className="font-mono text-[11px] uppercase text-neon-ohm">Resistencia Total</span>
                   <p className="mt-1 font-mono text-xl font-bold text-neon-ohm sm:text-2xl">
                     {formatEngineering(divData.totalR, 'Ω')}
                   </p>
@@ -542,7 +547,7 @@ export default function CyberLabPage() {
                   </p>
                 </div>
                 <div className="rounded-xl border border-pcb-trace bg-pcb-base p-3">
-                  <span className="font-mono text-[11px] uppercase text-neon-ohm">R_paralelo (Req)</span>
+                  <span className="font-mono text-[11px] uppercase text-neon-ohm">Resistencia Paralelo</span>
                   <p className="mt-1 font-mono text-xl font-bold text-neon-ohm sm:text-2xl">
                     {formatEngineering(currData.req, 'Ω')}
                   </p>
@@ -559,7 +564,7 @@ export default function CyberLabPage() {
                   </p>
                 </div>
                 <div className="rounded-xl border border-pcb-trace bg-pcb-base p-3">
-                  <span className="font-mono text-[11px] uppercase text-neon-ohm">R_equivalente Total</span>
+                  <span className="font-mono text-[11px] uppercase text-neon-ohm">Resistencia Equivalente</span>
                   <p className="mt-1 font-mono text-xl font-bold text-neon-ohm sm:text-2xl">
                     {formatEngineering(mixData.rEq, 'Ω')}
                   </p>
@@ -625,7 +630,7 @@ export default function CyberLabPage() {
           <button
             type="button"
             onClick={() => {
-              if (activeTab === 'ohm_power') { setOhmVs(12); setOhmR(300); setOhmMaxWatts(0.25); }
+              if (activeTab === 'ohm_power') { setOhmVs(6); setOhmR(300); setOhmMaxWatts(0.25); }
               if (activeTab === 'voltage_divider') { setDivVs(24); setDivR1(1000); setDivR2(2000); }
               if (activeTab === 'current_divider') { setCurrIs(4.0); setCurrR1(30); setCurrR2(60); }
               if (activeTab === 'mixed_network') { setMixVs(20); setMixR1(150); setMixR2(200); setMixR3(300); }

@@ -129,6 +129,77 @@ function VisorExpression({ state, color }) {
 }
 
 /**
+ * Renders an expressive animated mouth for Kilo based on his current state.
+ */
+function KiloMouth({ state, color }) {
+  switch (state) {
+    case 'happy':
+      return (
+        <motion.path
+          d="M 71 106 Q 80 116 89 106 Z"
+          fill={color}
+          fillOpacity="0.85"
+          stroke={color}
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+          animate={{ scaleY: [1, 1.12, 1] }}
+          transition={{ repeat: Infinity, duration: 1.1, ease: 'easeInOut' }}
+          style={{ transformOrigin: '80px 108px' }}
+        />
+      )
+    case 'thinking':
+      return (
+        <path
+          d="M 74 109 L 86 107.5"
+          fill="none"
+          stroke={color}
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+      )
+    case 'shock':
+      return (
+        <motion.circle
+          cx="80"
+          cy="109.5"
+          r="3.6"
+          fill="#090D16"
+          stroke={color}
+          strokeWidth="2.3"
+          animate={{ scale: [0.9, 1.15, 0.9] }}
+          transition={{ repeat: Infinity, duration: 0.4 }}
+          style={{ transformOrigin: '80px 109.5px' }}
+        />
+      )
+    case 'overheat':
+      return (
+        <motion.path
+          d="M 72 110 L 75.2 106.5 L 78.4 111 L 81.6 106.5 L 84.8 111 L 88 108"
+          fill="none"
+          stroke={color}
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          animate={{ x: [-0.8, 0.8, -0.8] }}
+          transition={{ repeat: Infinity, duration: 0.3 }}
+        />
+      )
+    case 'idle':
+    default:
+      return (
+        <path
+          d="M 73 107.5 Q 76.5 112 80 107.5 Q 83.5 112 87 107.5"
+          fill="none"
+          stroke={color}
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )
+  }
+}
+
+/**
  * Animated SVG mascot Kilo (K-1L0), the Cyber-PCB fox/droid with multimeter-probe ears.
  *
  * @param {Object} props
@@ -368,7 +439,10 @@ export default function KiloMascot({
         <VisorExpression state={state} color={cfg.color} />
 
         {/* Cute geometric fox snout indicator */}
-        <polygon points="76,101 84,101 80,106" fill="#475569" />
+        <polygon points="76.5,98.5 83.5,98.5 80,103" fill="#475569" />
+
+        {/* Expressive animated mouth per state */}
+        <KiloMouth state={state} color={cfg.color} />
       </svg>
     </motion.div>
   )

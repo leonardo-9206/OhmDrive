@@ -59,7 +59,7 @@
           "interaction_type": "multiple_choice",
           "difficulty": "basic",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Tres resistencias en un único lazo serie. ¿Cuál es la resistencia total equivalente que ve la fuente?",
+          "kilo_dialogue": "¡Reducción en serie al vuelo!",
           "prompt_text": "Tres resistencias de valores R1 = 100 Ω, R2 = 200 Ω y R3 = 300 Ω están conectadas en serie a una fuente de Vs = 12 V. ¿Cuál es la resistencia equivalente total Req?",
           "circuit_config_json": {
             "template": "series_dc",
@@ -105,7 +105,7 @@
           "interaction_type": "multiple_choice",
           "difficulty": "basic",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Dos ramas en paralelo comparten el mismo voltaje. ¿Cuál es su resistencia equivalente?",
+          "kilo_dialogue": "¡Ramas compartiendo los mismos nodos!",
           "prompt_text": "Dos resistencias de valores R1 = 300 Ω y R2 = 600 Ω están conectadas en paralelo. ¿Cuál es su resistencia equivalente Req?",
           "circuit_config_json": {
             "template": "parallel_dc",
@@ -156,7 +156,7 @@
           "interaction_type": "numeric_input",
           "difficulty": "normal",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Tres ramas en paralelo con 60, 120 y 40 Ohms. ¡Calcula su resistencia equivalente!",
+          "kilo_dialogue": "¡Reto de tres ramas en paralelo!",
           "prompt_text": "Se conectan tres ramas en paralelo con valores R1 = 60 Ω, R2 = 120 Ω y R3 = 40 Ω. Calcula la resistencia equivalente total Req.",
           "circuit_config_json": {
             "template": "parallel_dc",
@@ -215,7 +215,7 @@
           "interaction_type": "numeric_input",
           "difficulty": "normal",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Red mixta: reduce el paralelo primero y calcula la corriente total que entrega la fuente de 50 V.",
+          "kilo_dialogue": "¡Reduce primero el paralelo y luego el serie!",
           "prompt_text": "En una red mixta, un resistor R1 = 15 Ω está en serie con el paralelo formado por R2 = 20 Ω y R3 = 20 Ω. La red se conecta a una fuente de Vs = 50 V. Calcula la corriente total IT que entrega la fuente.",
           "circuit_config_json": {
             "template": "mixed_dc",
@@ -300,7 +300,7 @@
             { "type": "current_arrow", "target": "WT", "label": "I = 2 mA" }
           ]
         },
-        "steps_markdown": "1. **Datos:** $V_s = 10\\text{ V}$, $R_1 = 2000\\ \\Omega$, $R_2 = 3000\\ \\Omega$.\n2. **Suma de resistencias en serie:**\n$$R_{eq} = R_1 + R_2 = 2000 + 3000 = 5000\\ \\Omega = 5\\text{ k}\\Omega$$\n3. **Aplicamos la fórmula del divisor de tensión en $R_2$:**\n$$V_{\\text{out}} = V_{R_2} = V_s \\cdot \\frac{R_2}{R_1 + R_2} = 10\\text{ V} \\cdot \\frac{3000\\ \\Omega}{5000\\ \\Omega} = 10 \\times 0.6 = 6.0\\text{ V}$$\n4. **Verificación:** $V_{R_1} = 10 - 6 = 4\\text{ V}$, cumpliendo $V_s = 4 + 6 = 10\\text{ V}$.",
+        "steps_markdown": "1. **Datos:** $V_s = 10\\text{ V}$, $R_1 = 2000\\ \\Omega$, $R_2 = 3000\\ \\Omega$.\n2. **Suma de resistencias en serie:**\n$$R_{eq} = R_1 + R_2 = 2000 + 3000 = 5000\\ \\Omega = 5\\text{ k}\\Omega$$\n3. **Aplicamos la fórmula del divisor de tensión en $R_2$:**\n$$V_{\\text{out}} = V_{R_2} = V_s \\cdot \\frac{R_2}{R_1 + R_2}$$\n$$V_{\\text{out}} = 10\\text{ V} \\cdot \\frac{3000\\ \\Omega}{5000\\ \\Omega} = 10 \\times 0.6 = 6.0\\text{ V}$$\n4. **Verificación:** $V_{R_1} = 10 - 6 = 4\\text{ V}$, cumpliendo $V_s = 4 + 6 = 10\\text{ V}$.",
         "final_result": "Vout = 6.0 V"
       },
       "challenges": [
@@ -312,7 +312,7 @@
           "interaction_type": "multiple_choice",
           "difficulty": "basic",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Divisor de voltaje resistivo: 24 V alimentan 1 kΩ y 3 kΩ en serie. ¿Cuál es el voltaje en la resistencia de 3 kΩ?",
+          "kilo_dialogue": "¡Aplica la regla del divisor de tensión!",
           "prompt_text": "Un divisor de voltaje con Vs = 24 V consta de R1 = 1 kΩ y R2 = 3 kΩ. ¿Cuál es el voltaje VR2 sobre la resistencia R2?",
           "circuit_config_json": {
             "template": "voltage_divider_dc",
@@ -362,7 +362,7 @@
           "interaction_type": "multiple_choice",
           "difficulty": "basic",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Divisor de corriente: 30 mA entran al paralelo de 1 kΩ y 2 kΩ. ¿Cuánta corriente toma la rama de 1 kΩ?",
+          "kilo_dialogue": "¡Ojo: la corriente prefiere la menor resistencia!",
           "prompt_text": "Una fuente de corriente continua Is = 30 mA alimenta en paralelo a dos ramas con R1 = 1 kΩ y R2 = 2 kΩ. ¿Cuánta corriente I1 circula por la rama de R1?",
           "circuit_config_json": {
             "template": "current_divider_dc",
@@ -414,7 +414,7 @@
           "interaction_type": "numeric_input",
           "difficulty": "normal",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "División de 15 V entre 4 kΩ y 6 kΩ. Calcula el voltaje de salida con precisión.",
+          "kilo_dialogue": "¡Calibra la salida del divisor!",
           "prompt_text": "Un potenciómetro divide una tensión de Vs = 15 V. Si la resistencia superior es R1 = 4 kΩ y la inferior es R2 = 6 kΩ, calcula el voltaje de salida Vout medido en bornes de R2.",
           "circuit_config_json": {
             "template": "voltage_divider_dc",
@@ -467,7 +467,7 @@
           "interaction_type": "numeric_input",
           "difficulty": "normal",
           "kilo_emotion": "thinking",
-          "kilo_dialogue": "Una corriente total de 120 mA se divide entre 100 Ω y 300 Ω. ¿Cuánta corriente toma la resistencia mayor?",
+          "kilo_dialogue": "¡Recuerda usar la resistencia opuesta en el numerador!",
           "prompt_text": "Un nodo alimenta dos resistencias en paralelo con una corriente total Is = 120 mA. Si R1 = 100 Ω y R2 = 300 Ω, calcula la corriente I2 que fluye por la resistencia R2.",
           "circuit_config_json": {
             "template": "current_divider_dc",

@@ -1,6 +1,5 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
-import { syncUserProfile, recordLessonAttempt } from '../services/supabaseClient.js'
 
 const MAX_FUSES = 5
 
@@ -31,14 +30,14 @@ export const initialUserState = {
   currentFuses: MAX_FUSES,
   streakDays: 1,
   leagueTier: 'silicon',
-  isGuest: true
+  isGuest: true,
 }
 
 // Rubric Criteria 2, 9 & 10: Exactly 3 Units in DC, all unlocked from the start for free navigation
 export const initialSectorProgress = {
   1: { isUnlocked: true, title: 'Distrito Ohm', completedNodes: 0, totalNodes: 2 },
   2: { isUnlocked: true, title: 'Red de Distribución', completedNodes: 0, totalNodes: 2 },
-  3: { isUnlocked: true, title: 'Núcleo Kirchhoff', completedNodes: 0, totalNodes: 2 }
+  3: { isUnlocked: true, title: 'Núcleo Kirchhoff', completedNodes: 0, totalNodes: 2 },
 }
 
 // Rubric Criteria 4, 8, 9 & 10: Exactly 6 Levels with status, hits, errors, best score & persistence
@@ -48,13 +47,13 @@ export const initialLevelStats = {
   3: { isCompleted: false, status: 'pending', bestScorePoints: 0, lastCorrectCount: 0, lastErrorCount: 0, attemptsCount: 0, updatedAt: null },
   4: { isCompleted: false, status: 'pending', bestScorePoints: 0, lastCorrectCount: 0, lastErrorCount: 0, attemptsCount: 0, updatedAt: null },
   5: { isCompleted: false, status: 'pending', bestScorePoints: 0, lastCorrectCount: 0, lastErrorCount: 0, attemptsCount: 0, updatedAt: null },
-  6: { isCompleted: false, status: 'pending', bestScorePoints: 0, lastCorrectCount: 0, lastErrorCount: 0, attemptsCount: 0, updatedAt: null }
+  6: { isCompleted: false, status: 'pending', bestScorePoints: 0, lastCorrectCount: 0, lastErrorCount: 0, attemptsCount: 0, updatedAt: null },
 }
 
 export const LESSON_TO_SECTOR = {
   1: 1, 2: 1,
   3: 2, 4: 2,
-  5: 3, 6: 3
+  5: 3, 6: 3,
 }
 
 export const useGameStore = create(
@@ -63,9 +62,11 @@ export const useGameStore = create(
       user: { ...initialUserState },
       sectorProgress: { ...initialSectorProgress },
       levelStats: { ...initialLevelStats },
-      unlockedCards: [1], // Ley de Ohm initially available in Codex
+      unlockedCards: [1],
       completedLessons: [],
       soundEnabled: true,
+      musicEnabled: false,
+      hasSeenWelcome: false,
 
       // Fuse management
       consumeFuse: () => {
@@ -73,14 +74,14 @@ export const useGameStore = create(
         if (current <= 0) return 0
         const updated = Math.max(0, current - 1)
         set((state) => ({
-          user: { ...state.user, currentFuses: updated }
+          user: { ...state.user, currentFuses: updated },
         }))
         return updated
       },
 
       refillFuses: () => {
         set((state) => ({
-          user: { ...state.user, currentFuses: MAX_FUSES }
+          user: { ...state.user, currentFuses: MAX_FUSES },
         }))
       },
 
@@ -90,16 +91,13 @@ export const useGameStore = create(
         set((state) => {
           const newWatts = state.user.totalWattsXp + amount
           const newTier = calculateLeagueTier(newWatts)
-          const updatedUser = {
-            ...state.user,
-            totalWattsXp: newWatts,
-            leagueTier: newTier
+          return {
+            user: {
+              ...state.user,
+              totalWattsXp: newWatts,
+              leagueTier: newTier,
+            },
           }
-
-          // Non-blocking background sync if connected
-          syncUserProfile(updatedUser).catch(() => {})
-
-          return { user: updatedUser }
         })
       },
 
@@ -109,8 +107,6 @@ export const useGameStore = create(
         correctCount = 0,
         errorCount = 0,
         scorePoints = 0,
-        fusesLost = 0,
-        durationSeconds = 60
       }) => {
         const state = get()
         const lid = Number(lessonId)
@@ -129,15 +125,14 @@ export const useGameStore = create(
             lastCorrectCount: correctCount,
             lastErrorCount: errorCount,
             attemptsCount: newAttempts,
-            updatedAt: new Date().toISOString()
-          }
+            updatedAt: new Date().toISOString(),
+          },
         }
 
         const updatedCompletedLessons = state.completedLessons.includes(lid)
           ? state.completedLessons
           : [...state.completedLessons, lid]
 
-        // Determine how many nodes are completed in this sector (each sector has 2 lessons)
         const sectorLessons = lid <= 2 ? [1, 2] : lid <= 4 ? [3, 4] : [5, 6]
         const sectorCompletedCount = sectorLessons.filter((id) =>
           updatedCompletedLessons.includes(id)
@@ -148,8 +143,8 @@ export const useGameStore = create(
           [sectorId]: {
             ...(state.sectorProgress[sectorId] || { totalNodes: 2, title: `Unidad ${sectorId}` }),
             isUnlocked: true,
-            completedNodes: sectorCompletedCount
-          }
+            completedNodes: sectorCompletedCount,
+          },
         }
 
         const newWatts = state.user.totalWattsXp + scorePoints
@@ -157,29 +152,15 @@ export const useGameStore = create(
         const updatedUser = {
           ...state.user,
           totalWattsXp: newWatts,
-          leagueTier: newTier
+          leagueTier: newTier,
         }
 
         set({
           user: updatedUser,
           levelStats: updatedLevelStats,
           completedLessons: updatedCompletedLessons,
-          sectorProgress: updatedSectorProgress
+          sectorProgress: updatedSectorProgress,
         })
-
-        // Non-blocking background sync to Supabase if connected
-        syncUserProfile(updatedUser).catch(() => {})
-        recordLessonAttempt({
-          userId: updatedUser.userId,
-          lessonId: lid,
-          scorePercentage: Math.round((correctCount / 4) * 100),
-          scorePoints,
-          correctCount,
-          errorCount,
-          wattsEarned: scorePoints,
-          fusesLost,
-          durationSeconds
-        }).catch(() => {})
       },
 
       // Backward-compatible method mapping into recordLevelResults
@@ -190,7 +171,7 @@ export const useGameStore = create(
         wattsEarned = 50,
         fusesLost = 0,
         scorePercentage = 100,
-        durationSeconds = 60
+        durationSeconds = 60,
       }) => {
         const lid = lessonId || (sectorId === 1 ? nodeOrder : (sectorId - 1) * 2 + nodeOrder)
         const correct = Math.round((scorePercentage / 100) * 4)
@@ -200,7 +181,7 @@ export const useGameStore = create(
           errorCount: 4 - correct,
           scorePoints: wattsEarned,
           fusesLost,
-          durationSeconds
+          durationSeconds,
         })
       },
 
@@ -223,55 +204,27 @@ export const useGameStore = create(
           totalLevels: 6,
           completedExercises: completedLevels * 4,
           totalExercises: 24,
-          percentage: Math.round((completedLevels / 6) * 100)
+          percentage: Math.round((completedLevels / 6) * 100),
         }
       },
 
-      // Codex cards
       unlockCodexCard: (cardId) => {
         set((state) => {
           if (state.unlockedCards.includes(cardId)) return state
-          return {
-            unlockedCards: [...state.unlockedCards, cardId]
-          }
-        })
-      },
-
-      // User session
-      setGuestUser: (customUsername) => {
-        set((state) => ({
-          user: {
-            ...state.user,
-            username: customUsername || `Cadete_${Math.floor(1000 + Math.random() * 9000)}`,
-            isGuest: true
-          }
-        }))
-      },
-
-      loginUser: (userData) => {
-        set((state) => ({
-          user: {
-            ...state.user,
-            userId: userData.user_id || state.user.userId,
-            username: userData.username || state.user.username,
-            fullName: userData.full_name || state.user.fullName,
-            totalWattsXp: userData.total_watts_xp ?? state.user.totalWattsXp,
-            currentFuses: userData.current_fuses ?? MAX_FUSES,
-            streakDays: userData.streak_days ?? 1,
-            leagueTier: userData.league_tier || calculateLeagueTier(userData.total_watts_xp || 0),
-            isGuest: false
-          }
-        }))
-      },
-
-      logoutUser: () => {
-        set({
-          user: { ...initialUserState, userId: generateUUID() }
+          return { unlockedCards: [...state.unlockedCards, cardId] }
         })
       },
 
       toggleSound: () => {
         set((state) => ({ soundEnabled: !state.soundEnabled }))
+      },
+
+      toggleMusic: () => {
+        set((state) => ({ musicEnabled: !state.musicEnabled }))
+      },
+
+      markWelcomeSeen: () => {
+        set({ hasSeenWelcome: true })
       },
 
       resetAllProgress: () => {
@@ -280,33 +233,35 @@ export const useGameStore = create(
           sectorProgress: { ...initialSectorProgress },
           levelStats: { ...initialLevelStats },
           unlockedCards: [1],
-          completedLessons: []
+          completedLessons: [],
         })
-      }
+      },
     }),
     {
       name: 'ohmdrive_local_state_v1',
       storage: createJSONStorage(() => localStorage),
-      // Merge function ensures seamless state migration from previous schemas
+      partialize: (state) => {
+        const { musicEnabled: _ignoredMusic, ...persisted } = state
+        return persisted
+      },
       merge: (persistedState, currentState) => {
         if (!persistedState || typeof persistedState !== 'object') {
-          return currentState
+          return { ...currentState, musicEnabled: false }
         }
         return {
           ...currentState,
           ...persistedState,
-          // Ensure all 3 sectors remain unlocked
+          musicEnabled: false,
           sectorProgress: {
             ...initialSectorProgress,
-            ...(persistedState.sectorProgress || {})
+            ...(persistedState.sectorProgress || {}),
           },
-          // Ensure all 6 levels have entries in levelStats
           levelStats: {
             ...initialLevelStats,
-            ...(persistedState.levelStats || {})
-          }
+            ...(persistedState.levelStats || {}),
+          },
         }
-      }
+      },
     }
   )
 )

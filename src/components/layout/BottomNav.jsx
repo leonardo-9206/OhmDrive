@@ -1,16 +1,15 @@
 import { NavLink } from 'react-router-dom'
-import { Map, Zap, FlaskConical, BookOpen, Trophy } from 'lucide-react'
+import { Map, Zap, FlaskConical, BookOpen } from 'lucide-react'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Historia', icon: Map, end: true },
   { to: '/practice', label: 'Práctica', icon: Zap },
   { to: '/cyberlab', label: 'CyberLab', icon: FlaskConical },
   { to: '/codex', label: 'Códice', icon: BookOpen },
-  { to: '/leaderboard', label: 'Ranking', icon: Trophy },
 ]
 
 /**
- * Mobile-first bottom navigation bar for OhmDrive's 3 core modes + Codex + Leaderboard.
+ * Mobile-first bottom navigation bar for OhmDrive's 4 core sections.
  */
 export default function BottomNav() {
   return (
@@ -38,7 +37,7 @@ export default function BottomNav() {
                 <div
                   className={[
                     'flex h-8 w-11 items-center justify-center rounded-xl transition-colors',
-                    isActive ? 'bg-neon-volt/15 border border-neon-volt/40' : '',
+                    isActive ? 'border border-neon-volt/40 bg-neon-volt/15' : '',
                   ].join(' ')}
                 >
                   <Icon className="h-5 w-5" strokeWidth={isActive ? 2.4 : 1.9} />

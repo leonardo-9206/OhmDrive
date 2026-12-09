@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
@@ -7,6 +7,7 @@ import {
   Calculator,
   CheckCircle2,
   Lightbulb,
+  Music,
   RotateCcw,
   Sparkles,
   Volume2,
@@ -18,8 +19,16 @@ import {
 import { getLessonById } from '../data/sectors'
 import { validateChallenge } from '../engine/challengeValidator'
 import { useGameStore } from '../store/useGameStore'
-import { playHint, playShock, playSuccess, playVictory } from '../utils/soundEngine'
-import { FormulaText, FuseBar, NeonButton } from '../components/ui'
+import {
+  playHint,
+  playShock,
+  playSuccess,
+  playVictory,
+  startBackgroundMusic,
+  stopBackgroundMusic,
+} from '../utils/soundEngine'
+import { shuffleOptions } from '../utils/shuffleOptions'
+import { FormulaText, FuseBar, NeonButton, NumericUnitInput } from '../components/ui'
 import KiloMascot from '../components/mascot/KiloMascot'
 import CircuitCanvas from '../components/circuit-svg/CircuitCanvas'
 
@@ -228,14 +237,23 @@ export default function LessonRunnerPage() {
   const lessonData = useMemo(() => getLessonById(lessonId), [lessonId])
   const currentFuses = useGameStore((s) => s.user.currentFuses)
   const consumeFuse = useGameStore((s) => s.consumeFuse)
+  const refillFuses = useGameStore((s) => s.refillFuses)
   const recordLevelResults = useGameStore((s) => s.recordLevelResults)
   const soundEnabled = useGameStore((s) => s.soundEnabled)
   const toggleSound = useGameStore((s) => s.toggleSound)
+  const musicEnabled = useGameStore((s) => s.musicEnabled)
+  const toggleMusic = useGameStore((s) => s.toggleMusic)
+
+  // Always start each level with 5/5 fuses so Kilo never gets stuck in overheat
+  useEffect(() => {
+    refillFuses()
+  }, [lessonId, refillFuses])
 
   const lesson = lessonData?.lesson || null
   const sector = lessonData?.sector || null
   const challenges = lesson?.challenges || []
 
+  const [sessionSeed] = useState(() => String(Date.now()))
   const [machineState, setMachineState] = useState(() => {
     if (!lesson) return STATES.THEORY_INTRO
     return lesson.theory_markdown ? STATES.THEORY_INTRO : STATES.PRESENTING_CIRCUIT
@@ -252,10 +270,32 @@ export default function LessonRunnerPage() {
 
   const [correctCount, setCorrectCount] = useState(0)
   const [errorCount, setErrorCount] = useState(0)
+  const [hintsUsedCount, setHintsUsedCount] = useState(0)
   const [scorePoints, setScorePoints] = useState(0)
 
   const startedAtRef = useRef(Date.now())
   const completionRecordedRef = useRef(false)
+
+  const challenge = challenges[challengeIdx] || null
+
+  const shuffledOptions = useMemo(
+    () => shuffleOptions(challenge?.options || [], `${challenge?.challenge_id || ''}-${sessionSeed}`),
+    [challenge?.challenge_id, challenge?.options, sessionSeed]
+  )
+
+  const selectedOption =
+    shuffledOptions.find((opt) => opt.id === selectedOptionId) || null
+
+  const slotValues = useMemo(() => {
+    if (!challenge || challenge.interaction_type !== 'component_slot' || !selectedOption) {
+      return {}
+    }
+    const slotComp = challenge.circuit_config_json?.components?.find((c) =>
+      String(c.type || '').endsWith('_slot')
+    )
+    if (!slotComp || selectedOption.numeric_value == null) return {}
+    return { [slotComp.id]: selectedOption.numeric_value }
+  }, [challenge, selectedOption])
 
   if (!lesson || !sector) {
     return (
@@ -276,22 +316,7 @@ export default function LessonRunnerPage() {
     )
   }
 
-  const challenge = challenges[challengeIdx] || null
   const kiloState = resolveKiloState(machineState, challenge?.kilo_emotion, currentFuses)
-
-  const selectedOption =
-    challenge?.options?.find((opt) => opt.id === selectedOptionId) || null
-
-  const slotValues = useMemo(() => {
-    if (!challenge || challenge.interaction_type !== 'component_slot' || !selectedOption) {
-      return {}
-    }
-    const slotComp = challenge.circuit_config_json?.components?.find((c) =>
-      String(c.type || '').endsWith('_slot')
-    )
-    if (!slotComp || selectedOption.numeric_value == null) return {}
-    return { [slotComp.id]: selectedOption.numeric_value }
-  }, [challenge, selectedOption])
 
   const hasSelection = (() => {
     if (!challenge) return false
@@ -338,6 +363,7 @@ export default function LessonRunnerPage() {
     // First error -> HINT_RETRY (Criterion 7: show hint and allow another try)
     if (attemptCount === 0) {
       setAttemptCount(1)
+      setHintsUsedCount((h) => h + 1)
       playHint()
       setMachineState(STATES.HINT_RETRY)
       return
@@ -411,7 +437,15 @@ export default function LessonRunnerPage() {
       ? validationResult.resultingCurrentAmps
       : challenge?.circuit_config_json?.current_speed_amps
 
-  const unitOptions = challenge?.unit_options || DEFAULT_UNITS
+  const handleToggleMusic = () => {
+    const nextEnabled = !musicEnabled
+    toggleMusic()
+    if (nextEnabled) {
+      startBackgroundMusic()
+    } else {
+      stopBackgroundMusic()
+    }
+  }
 
   return (
     <motion.div
@@ -456,6 +490,20 @@ export default function LessonRunnerPage() {
         </div>
 
         <FuseBar fuses={currentFuses} maxFuses={5} compact />
+        <button
+          type="button"
+          onClick={handleToggleMusic}
+          aria-label={musicEnabled ? 'Pausar música de fondo' : 'Activar música de fondo'}
+          title={musicEnabled ? 'Música activada' : 'Música desactivada'}
+          className={[
+            'flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors',
+            musicEnabled
+              ? 'border-neon-amp/50 bg-neon-amp/15 text-neon-amp hover:bg-neon-amp/25'
+              : 'border-pcb-trace bg-pcb-elevated text-slate-500 hover:text-slate-300',
+          ].join(' ')}
+        >
+          <Music className="h-4 w-4" />
+        </button>
         <button
           type="button"
           onClick={toggleSound}
@@ -529,44 +577,17 @@ export default function LessonRunnerPage() {
               {/* Input Area */}
               <div className="space-y-2.5">
                 {challenge.interaction_type === 'numeric_input' ? (
-                  <div className="space-y-2.5 rounded-2xl border border-pcb-trace bg-pcb-panel p-3.5">
-                    <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                      Respuesta Numérica + Unidad
-                    </label>
-                    <input
-                      type="number"
-                      step="any"
-                      inputMode="decimal"
-                      placeholder="Ej. 20 o 0.02"
+                  <div className="rounded-2xl border border-pcb-trace bg-pcb-panel p-3.5">
+                    <NumericUnitInput
                       value={numericValue}
+                      unit={selectedUnit}
+                      onValueChange={setNumericValue}
+                      onUnitChange={setSelectedUnit}
+                      unitOptions={challenge.unit_options}
+                      tolerancePercent={challenge.solution_json?.tolerance_percent ?? 3}
                       disabled={machineState !== STATES.PRESENTING_CIRCUIT}
-                      onChange={(e) => setNumericValue(e.target.value)}
-                      className="w-full rounded-xl border border-pcb-trace bg-pcb-base px-3.5 py-2.5 font-mono text-lg text-white placeholder:text-slate-500 focus:border-neon-volt focus:outline-none"
+                      onSubmit={hasSelection ? handleEnergize : undefined}
                     />
-                    <div className="flex flex-wrap gap-1.5">
-                      {unitOptions.map((unit) => {
-                        const isUnitActive = selectedUnit === unit
-                        return (
-                          <button
-                            key={unit}
-                            type="button"
-                            disabled={machineState !== STATES.PRESENTING_CIRCUIT}
-                            onClick={() => setSelectedUnit(unit)}
-                            className={[
-                              'min-w-[44px] rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition-all',
-                              isUnitActive
-                                ? 'border-neon-volt bg-neon-volt/20 text-neon-volt shadow-neon-volt'
-                                : 'border-pcb-trace bg-pcb-elevated text-slate-300 hover:border-slate-500',
-                            ].join(' ')}
-                          >
-                            {unit}
-                          </button>
-                        )
-                      })}
-                    </div>
-                    <p className="font-mono text-[10px] text-slate-400">
-                      Tolerancia de redondeo aceptada: ±{challenge.solution_json?.tolerance_percent ?? 3}% · Verifica la unidad seleccionada.
-                    </p>
                   </div>
                 ) : challenge.interaction_type === 'slider_tuning' ? (
                   <div className="rounded-xl border border-pcb-trace bg-pcb-panel p-3">
@@ -587,7 +608,7 @@ export default function LessonRunnerPage() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 gap-2">
-                    {(challenge.options || []).map((opt) => {
+                    {shuffledOptions.map((opt) => {
                       const isSelected = selectedOptionId === opt.id
                       return (
                         <button
@@ -658,6 +679,10 @@ export default function LessonRunnerPage() {
                 {scorePoints} pts
               </div>
             </div>
+          </div>
+
+          <div className="mt-3 rounded-xl border border-pcb-trace bg-pcb-panel/80 px-4 py-2 font-mono text-[11px] text-slate-300">
+            Pistas usadas: <strong className="text-neon-amp">{hintsUsedCount}</strong> · +25 pts 1er intento / +15 pts 2do intento
           </div>
 
           <div className="mt-6 w-full max-w-sm">

@@ -1,6 +1,104 @@
 import { useGameStore } from '../store/useGameStore'
 
 let audioCtx = null
+let bgmAudio = null
+let ambientNodes = null
+
+const BGM_VOLUME = 0.18
+const BGM_SRC = '/audio/bgm.mp3'
+
+function startAmbientFallback() {
+  if (ambientNodes) return
+  try {
+    const ctx = getAudioContext()
+    if (!ctx) return
+    const master = ctx.createGain()
+    master.gain.setValueAtTime(0.0001, ctx.currentTime)
+    master.gain.linearRampToValueAtTime(0.035, ctx.currentTime + 0.8)
+    master.connect(ctx.destination)
+
+    // Soft cyber-ambient triad (A2 - E3 - B3)
+    const freqs = [110, 164.81, 246.94]
+    const oscs = freqs.map((freq, idx) => {
+      const osc = ctx.createOscillator()
+      const filter = ctx.createBiquadFilter()
+      osc.type = idx === 0 ? 'sine' : 'triangle'
+      osc.frequency.setValueAtTime(freq, ctx.currentTime)
+      filter.type = 'lowpass'
+      filter.frequency.setValueAtTime(420, ctx.currentTime)
+      osc.connect(filter)
+      filter.connect(master)
+      osc.start()
+      return osc
+    })
+    ambientNodes = { oscs, master }
+  } catch {
+    // Ignore audio errors in restricted environments
+  }
+}
+
+function stopAmbientFallback() {
+  if (!ambientNodes) return
+  try {
+    ambientNodes.oscs.forEach((osc) => {
+      try {
+        osc.stop()
+      } catch {
+        // already stopped
+      }
+    })
+    ambientNodes.master.disconnect()
+  } catch {
+    // Ignore cleanup errors
+  }
+  ambientNodes = null
+}
+
+/**
+ * Starts optional looping background music (/audio/bgm.mp3 at 0.18 volume)
+ * with a gentle Web Audio ambient fallback if no MP3 file is present.
+ * Must be triggered from a user gesture to respect browser autoplay policies.
+ */
+export function startBackgroundMusic() {
+  if (typeof window === 'undefined') return
+  try {
+    if (!bgmAudio) {
+      bgmAudio = new Audio(BGM_SRC)
+      bgmAudio.loop = true
+      bgmAudio.volume = BGM_VOLUME
+      bgmAudio.addEventListener('error', () => {
+        if (useGameStore.getState().musicEnabled) {
+          startAmbientFallback()
+        }
+      })
+    }
+    bgmAudio.volume = BGM_VOLUME
+    const playPromise = bgmAudio.play()
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        if (useGameStore.getState().musicEnabled) {
+          startAmbientFallback()
+        }
+      })
+    }
+  } catch {
+    startAmbientFallback()
+  }
+}
+
+/**
+ * Stops looping background music and any active ambient fallback.
+ */
+export function stopBackgroundMusic() {
+  if (bgmAudio) {
+    try {
+      bgmAudio.pause()
+    } catch {
+      // ignore
+    }
+  }
+  stopAmbientFallback()
+}
 
 function getAudioContext() {
   if (typeof window === 'undefined') return null

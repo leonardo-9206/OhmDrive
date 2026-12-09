@@ -13,7 +13,8 @@ const DEFAULT_UNITS = ['V', 'mV', 'A', 'mA', 'Ω', 'kΩ', 'W', 'mW']
  * @param {(unit: string) => void} props.onUnitChange
  * @param {string[]} [props.unitOptions] - Allowed unit pills for the exercise
  * @param {number} [props.tolerancePercent=3] - Displayed rounding tolerance percentage
- * @param {string} [props.placeholder='Ej. 20 o 0.02']
+ * @param {string} [props.placeholder='Escribe tu resultado...']
+ * @param {() => void} [props.onSubmit] - Called when pressing Enter inside the numeric input
  * @param {boolean} [props.disabled=false]
  * @param {string} [props.className='']
  */
@@ -24,7 +25,8 @@ export default function NumericUnitInput({
   onUnitChange,
   unitOptions = DEFAULT_UNITS,
   tolerancePercent = 3,
-  placeholder = 'Ej. 20 o 0.02',
+  placeholder = 'Escribe tu resultado...',
+  onSubmit,
   disabled = false,
   className = '',
 }) {
@@ -42,6 +44,12 @@ export default function NumericUnitInput({
           value={value}
           disabled={disabled}
           onChange={(e) => onValueChange?.(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !disabled) {
+              e.preventDefault()
+              onSubmit?.()
+            }
+          }}
           placeholder={placeholder}
           aria-label="Valor numérico de la respuesta"
           className="w-full bg-transparent font-mono text-lg font-semibold text-white placeholder:text-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"

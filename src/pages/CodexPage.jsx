@@ -60,7 +60,7 @@ const CODEX_FORMULAS = [
     title: 'Divisor de Voltaje y de Corriente',
     accent: 'border-neon-amp/40 text-neon-amp',
     formula: 'V_x = V_s \\cdot \\frac{R_x}{R_{eq}} \\qquad I_x = I_s \\cdot \\frac{R_{eq}}{R_x}',
-    unitsNote: 'V_x en serie · I_x en paralelo',
+    unitsNote: '$V_x$ en serie · $I_x$ en paralelo',
     summary: 'Permiten hallar directamente el voltaje de un resistor en serie o la corriente de una rama en paralelo.',
   },
   {
@@ -69,7 +69,7 @@ const CODEX_FORMULAS = [
     level: 'Nivel 5',
     title: 'Ley de Corrientes de Kirchhoff (LCK)',
     accent: 'border-neon-ohm/40 text-neon-ohm',
-    formula: '\\sum I_{\\text{entran}} = \\sum I_{\\text{salen}} \\quad\\Longleftrightarrow\\quad \\sum I_k = 0',
+    formula: '\\sum I_{\\text{entran}} = \\sum I_{\\text{salen}} \\;\\Leftrightarrow\\; \\sum I_k = 0',
     unitsNote: 'Conservación de carga en un nodo',
     summary: 'La suma algebraica de todas las corrientes que entran y salen de cualquier nodo es cero.',
   },
@@ -89,7 +89,7 @@ const CODEX_FORMULAS = [
     level: 'Nivel 6',
     title: 'Análisis Nodal y de Mallas (CD)',
     accent: 'border-neon-ohm/40 text-neon-ohm',
-    formula: '\\sum_{j} \\frac{V_A - V_j}{R_{Aj}} = 0 \\qquad \\sum_{k} R_{mk} I_k = V_{fuente}',
+    formula: '\\sum \\frac{V_A - V_j}{R_{Aj}} = 0 \\;\\;\\Big|\\;\\; \\sum R_{mk} I_k = V_{s}',
     unitsNote: 'Nodos: LCK + Ohm · Mallas: LVK + Ohm',
     summary: 'Métodos sistemáticos para resolver circuitos de dos o más mallas y múltiples fuentes en CD.',
   },
@@ -194,7 +194,9 @@ export default function CodexPage() {
               <div className="rounded-xl border border-pcb-trace bg-pcb-base px-3 py-2 text-center">
                 <FormulaText formula={card.formula} block />
               </div>
-              <p className="font-mono text-[11px] text-slate-400">{card.unitsNote}</p>
+              <div className="font-mono text-[11px] text-slate-400">
+                <FormulaText text={card.unitsNote} />
+              </div>
             </div>
           </article>
         ))}
